@@ -3,7 +3,12 @@ import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/motion/reveal';
 import { TextReveal } from '@/components/motion/text-reveal';
 
+import { cn } from '@/lib/utils';
+
 import type { Dictionary } from '@/i18n/dictionaries/en';
+
+/** Card fills on the plum panel: rose, pale blush, light rose, pale rose. */
+const STAT_FILLS = ['bg-brand', 'bg-band-peach', 'bg-brand-2', 'bg-brand-soft'];
 
 interface ProblemProps {
   dict: Dictionary;
@@ -75,42 +80,21 @@ export function Problem({ dict }: ProblemProps) {
             {stats.map((stat, index) => (
               <div
                 key={stat.value}
-                className={
-                  index === 0
-                    ? 'flex min-h-[10.5rem] flex-col rounded-2xl bg-[#8ce0c3] p-4 text-ink sm:min-h-48 sm:p-6'
-                    : index === 1
-                      ? 'flex min-h-[10.5rem] flex-col rounded-2xl bg-[hsl(var(--band-peach))] p-4 text-ink sm:min-h-48 sm:p-6'
-                      : index === 2
-                        ? 'flex min-h-[10.5rem] flex-col rounded-2xl bg-[#315a50] p-4 sm:min-h-48 sm:p-6'
-                        : 'flex min-h-[10.5rem] flex-col rounded-2xl bg-[hsl(var(--brand-soft))] p-4 text-ink sm:min-h-48 sm:p-6'
-                }
+                className={cn(
+                  'flex min-h-[10.5rem] flex-col rounded-2xl p-4 text-ink sm:min-h-48 sm:p-6',
+                  // Alternate a rose fill with a pale blush one, so every
+                  // card stands out from the plum panel behind it.
+                  STAT_FILLS[index % STAT_FILLS.length],
+                )}
               >
-                <dt
-                  className={
-                    index === 0 || index === 1 || index === 3
-                      ? 'text-sm font-semibold leading-snug text-ink/75 sm:text-base'
-                      : 'text-sm font-semibold leading-snug text-white/80 sm:text-base'
-                  }
-                >
+                <dt className='text-sm font-semibold leading-snug text-ink/75 sm:text-base'>
                   {stat.eyebrow}
                 </dt>
                 <dd className='mt-6 sm:mt-auto'>
-                  <span
-                    className={
-                      index === 0 || index === 1 || index === 3
-                        ? 'bl-display block text-[1.8rem] leading-[0.9] text-ink sm:text-4xl lg:text-[2.7rem]'
-                        : 'bl-display block text-[1.8rem] leading-[0.9] text-white sm:text-4xl lg:text-[2.7rem]'
-                    }
-                  >
+                  <span className='bl-display block text-[1.8rem] leading-[0.9] text-ink sm:text-4xl lg:text-[2.7rem]'>
                     {stat.value}
                   </span>
-                  <span
-                    className={
-                      index === 0 || index === 1 || index === 3
-                        ? 'mt-3 block max-w-[28ch] text-[15px] font-medium leading-snug text-ink/80 sm:mt-5 sm:text-base'
-                        : 'mt-3 block max-w-[28ch] text-[15px] font-medium leading-snug text-white/85 sm:mt-5 sm:text-base'
-                    }
-                  >
+                  <span className='mt-3 block max-w-[28ch] text-[15px] font-medium leading-snug text-ink/80 sm:mt-5 sm:text-base'>
                     {stat.label}
                   </span>
                 </dd>

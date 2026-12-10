@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import { Toaster } from 'sonner';
 
 import './globals.css';
+import { hex } from '@/styles/colors';
 
 import { Cursor } from '@/components/effects/cursor';
 import { SpotlightEffect } from '@/components/effects/spotlight';
@@ -104,7 +105,7 @@ const gurmukhi = localFont({
 export const metadata: Metadata = getMetadata();
 
 export const viewport: Viewport = {
-  themeColor: '#ebf5fa',
+  themeColor: hex('background'),
   width: 'device-width',
   initialScale: 1,
 };

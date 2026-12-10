@@ -31,7 +31,7 @@ export function LaptopFrame({
   return (
     <div className={cn('relative w-full', className)}>
       {/* Lid */}
-      <div className='relative rounded-[1.4rem] border border-black/20 bg-[#101015] p-[6px] shadow-[0_40px_80px_-30px_rgba(20,19,26,0.55)] sm:rounded-[1.6rem] sm:p-2'>
+      <div className='relative rounded-[1.4rem] border border-black/20 bg-device p-[6px] shadow-[0_40px_80px_-30px_hsl(var(--ink)/0.55)] sm:rounded-[1.6rem] sm:p-2'>
         <div className='relative aspect-[16/10] overflow-hidden rounded-[1rem] bg-black sm:rounded-[1.15rem]'>
           {children ??
             (src && (
@@ -54,12 +54,12 @@ export function LaptopFrame({
         {/* Camera notch */}
         <span
           aria-hidden='true'
-          className='absolute left-1/2 top-[3px] h-[6px] w-16 -translate-x-1/2 rounded-b-md bg-[#101015] sm:top-[5px]'
+          className='absolute left-1/2 top-[3px] h-[6px] w-16 -translate-x-1/2 rounded-b-md bg-device sm:top-[5px]'
         />
       </div>
       {/* Base */}
-      <div className='mx-auto h-[10px] w-[104%] -translate-x-[2%] rounded-b-[1rem] bg-gradient-to-b from-[#d9d9de] to-[#b9b9c2] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.5)] sm:h-[13px]'>
-        <span className='mx-auto block h-[4px] w-24 rounded-b-md bg-[#a3a3ab] sm:h-[5px]' />
+      <div className='mx-auto h-[10px] w-[104%] -translate-x-[2%] rounded-b-[1rem] bg-gradient-to-b from-metal to-metal-2 shadow-[0_8px_20px_-8px_hsl(var(--black)/0.5)] sm:h-[13px]'>
+        <span className='mx-auto block h-[4px] w-24 rounded-b-md bg-metal-3 sm:h-[5px]' />
       </div>
     </div>
   );

@@ -289,7 +289,7 @@ export function CoursePlayer({
               disabled={!next}
               aria-label={labels.next}
               title={labels.next}
-              className='flex h-11 items-center gap-2.5 bg-ink px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-ink'
+              className='flex h-11 items-center gap-2.5 bg-ink px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-ink'
             >
               <span className='hidden sm:inline'>{labels.next}</span>
               <ArrowRight className='h-4 w-4' />

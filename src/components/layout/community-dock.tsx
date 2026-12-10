@@ -53,14 +53,14 @@ export function CommunityDock({ dict }: { dict: Dictionary }) {
                 href={siteConfig.community.reddit}
                 icon={FaRedditAlien}
                 label={t.links.reddit.label}
-                accent='#ff4500'
+                accent='hsl(var(--reddit))'
                 onClick={() => setOpen(false)}
               />
               <SocialLink
                 href={siteConfig.community.discord}
                 icon={FaDiscord}
                 label={t.links.discord.label}
-                accent='#5865f2'
+                accent='hsl(var(--discord))'
                 onClick={() => setOpen(false)}
               />
             </div>
@@ -81,10 +81,10 @@ export function CommunityDock({ dict }: { dict: Dictionary }) {
           <X className='h-5 w-5' aria-hidden />
         ) : (
           <span className='flex -space-x-1.5' aria-hidden>
-            <span className='z-10 flex h-7 w-7 items-center justify-center rounded-full border border-ink bg-[#ff4500] text-white'>
+            <span className='z-10 flex h-7 w-7 items-center justify-center rounded-full border border-ink bg-reddit text-white'>
               <FaRedditAlien className='h-4 w-4' />
             </span>
-            <span className='flex h-7 w-7 items-center justify-center rounded-full border border-ink bg-[#5865f2] text-white'>
+            <span className='flex h-7 w-7 items-center justify-center rounded-full border border-ink bg-discord text-white'>
               <FaDiscord className='h-4 w-4' />
             </span>
           </span>

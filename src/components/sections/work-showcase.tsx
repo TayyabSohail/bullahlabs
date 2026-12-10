@@ -87,7 +87,7 @@ export function WorkShowcase({
               {t.more.replace('{n}', String(remaining))}
             </span>
           </span>
-          <span className='flex h-10 w-10 shrink-0 items-center justify-center bg-ink text-white transition-colors duration-300 group-hover:bg-brand'>
+          <span className='flex h-10 w-10 shrink-0 items-center justify-center bg-ink text-white transition-colors duration-300 group-hover:bg-brand group-hover:text-ink'>
             <ArrowUpRight
               aria-hidden='true'
               className='h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5'

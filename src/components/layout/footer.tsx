@@ -60,7 +60,7 @@ export function Footer({ dict }: FooterProps) {
               {t.pitch}
             </p>
             {/* Same as the header: the calendar in a modal, not a page. */}
-            <LetsTalkButton className='bl-btn bl-btn-primary mt-6 inline-flex h-11 items-center px-5'>
+            <LetsTalkButton className='bl-btn bl-btn-ink mt-6 inline-flex h-11 items-center px-5'>
               {dict.nav.cta}
             </LetsTalkButton>
           </div>
@@ -104,14 +104,14 @@ export function Footer({ dict }: FooterProps) {
             <FooterSocialLink
               href={siteConfig.community.reddit}
               icon={FaRedditAlien}
-              iconClassName='text-[#ff4500]'
+              iconClassName='text-reddit'
             >
               Reddit
             </FooterSocialLink>
             <FooterSocialLink
               href={siteConfig.community.discord}
               icon={FaDiscord}
-              iconClassName='text-[#5865f2]'
+              iconClassName='text-discord'
             >
               Discord
             </FooterSocialLink>

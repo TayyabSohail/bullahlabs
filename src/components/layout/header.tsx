@@ -62,8 +62,8 @@ export function Header({ dict }: HeaderProps) {
             : 'z-50 border-transparent bg-transparent',
       )}
     >
-      <div className='bl-container grid h-[4.25rem] grid-cols-[minmax(0,1fr)_auto] items-center lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]'>
-        <Logo priority />
+      <div className='bl-container grid h-20 grid-cols-[minmax(0,1fr)_auto] items-center sm:h-[5.5rem] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]'>
+        <Logo priority className='ml-1.5 sm:ml-3' />
 
         {/* The links, flags and CTA need the width of `lg`; below that the
             hamburger takes over. */}
@@ -109,7 +109,7 @@ export function Header({ dict }: HeaderProps) {
               Dropped on the contact page itself, where the calendar is
               already on screen. */}
           {!isActive(paths.contact) && (
-            <LetsTalkButton className='bl-btn bl-btn-primary inline-flex h-10 items-center px-4 sm:px-5'>
+            <LetsTalkButton className='bl-btn bl-btn-ink inline-flex h-10 items-center px-4 sm:px-5'>
               {dict.nav.cta}
             </LetsTalkButton>
           )}

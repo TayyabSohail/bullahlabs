@@ -102,7 +102,7 @@ export function LetterReveal({
                   wordHasHinge || typingBounce
                     ? 'overflow-visible'
                     : 'overflow-hidden',
-                  accentWords.includes(w) && 'bl-accent text-brand-text',
+                  accentWords.includes(w) && 'bl-accent',
                 )}
                 style={{ perspective: '800px' }}
               >

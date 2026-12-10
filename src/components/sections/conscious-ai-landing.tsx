@@ -38,7 +38,7 @@ export function ConsciousAiHero({ dict }: SectionProps) {
             <p className='bl-kicker md:justify-start'>{t.kicker}</p>
           </Reveal>
           {/* The page's name is the headline: one line, as large as the
-              column allows, with "AI" in the emerald italic accent. */}
+              column allows, with "AI" in the rose italic accent. */}
           <TextReveal
             as='h1'
             text={t.title}
@@ -274,7 +274,10 @@ export function CourseInstructor({ dict }: SectionProps) {
 export function OurRoots({ dict }: SectionProps) {
   const t = dict.consciousAiPage.roots;
   return (
-    <section id='roots' className='bl-section bl-rule bl-band-ink bl-no-dot text-white'>
+    <section
+      id='roots'
+      className='bl-section bl-rule bl-band-ink bl-no-dot text-white'
+    >
       <div className='bl-container'>
         <div className='grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16'>
           <div>
@@ -296,10 +299,7 @@ export function OurRoots({ dict }: SectionProps) {
                 className='bl-btn bl-btn-primary mt-6 inline-flex h-12 items-center gap-3 px-6'
               >
                 {t.cta}
-                <span
-                  className='h-2 w-2 shrink-0 bg-white'
-                  aria-hidden='true'
-                />
+                <ArrowUpRight className='h-4 w-4 shrink-0' aria-hidden='true' />
               </Link>
             </Reveal>
           </div>

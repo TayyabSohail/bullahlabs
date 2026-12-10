@@ -290,7 +290,7 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
           // its content instead of being locked to 16:9.
           source
             ? 'aspect-video'
-            : 'min-h-[16rem] bg-[repeating-linear-gradient(135deg,transparent_0_14px,hsl(0_0%_100%/0.035)_14px_15px)] sm:aspect-video',
+            : 'min-h-[16rem] bg-[repeating-linear-gradient(135deg,transparent_0_14px,hsl(var(--white)/0.035)_14px_15px)] sm:aspect-video',
           fullscreen && 'flex aspect-auto h-full items-center justify-center',
           className,
         )}

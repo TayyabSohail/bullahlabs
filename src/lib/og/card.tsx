@@ -2,6 +2,8 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import { hex } from '@/styles/colors';
+
 import { siteConfig } from '@/config/site';
 
 /**
@@ -17,13 +19,15 @@ import { siteConfig } from '@/config/site';
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 
-/* Hex twins of the globals.css tokens. Satori cannot read CSS variables. */
-const INK = '#1a1714';
-const IVORY = '#fcfbf8';
-const PEACH = '#f8eee7';
-const GREEN = '#10b77f';
-const GREEN_TEXT = '#04865d';
-const MUTED = '#5e5750';
+/* Satori cannot read CSS variables, so it takes hex values of the same
+   tokens from src/styles/colors.ts. */
+const INK = hex('ink');
+const IVORY = hex('background');
+const PEACH = hex('band-peach');
+const ROSE = hex('brand');
+const ROSE_TEXT = hex('brand-text');
+const MUTED = hex('muted-foreground');
+const WHITE = hex('white');
 
 const FONT_DIR = 'src/lib/og/fonts';
 
@@ -99,16 +103,13 @@ function toArrayBuffer(bytes: Buffer): ArrayBuffer {
 
 let markPromise: Promise<string> | null = null;
 
-/** The brand mark, inked, as an SVG data URI Satori can place with img. */
+/** The Primary Logo as an SVG data URI Satori can place with img. */
 function loadMark() {
   markPromise ??= readFile(
-    join(process.cwd(), 'public/brand/logo-mark.svg'),
+    join(process.cwd(), 'public/brand/logo.svg'),
     'utf8',
   ).then(
-    (svg) =>
-      `data:image/svg+xml;base64,${Buffer.from(
-        svg.replace(/currentColor/g, INK),
-      ).toString('base64')}`,
+    (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`,
   );
   return markPromise;
 }
@@ -142,7 +143,7 @@ export interface OgCover {
 export interface OgCardProps {
   /** Sentence case; rendered as "[ kicker ]" in mono. */
   kicker: string;
-  /** Headline. Words at `accent` indexes go green italic. */
+  /** Headline. Words at `accent` indexes go rose italic. */
   title: string;
   accent?: number[];
   /** One or two quiet lines under the headline. */
@@ -199,7 +200,7 @@ function Headline({
           key={`${word}-${i}`}
           style={
             accent.includes(i)
-              ? { color: GREEN_TEXT, fontStyle: 'italic' }
+              ? { color: ROSE_TEXT, fontStyle: 'italic' }
               : undefined
           }
         >
@@ -256,7 +257,7 @@ function Receipt() {
       >
         <span style={{ width: 80 }}></span>
         <span style={{ width: 118 }}>Usual</span>
-        <span style={{ width: 102, color: GREEN_TEXT }}>Conscious</span>
+        <span style={{ width: 102, color: ROSE_TEXT }}>Conscious</span>
       </div>
       {rows.map(([label, usual, lean]) => (
         <div
@@ -290,8 +291,8 @@ function Receipt() {
           style={{
             display: 'flex',
             padding: '4px 12px',
-            backgroundColor: GREEN,
-            color: '#ffffff',
+            backgroundColor: ROSE,
+            color: INK,
             fontWeight: 600,
             fontSize: 20,
           }}
@@ -323,7 +324,7 @@ function Cover({ image, width, height, caption }: OgCover) {
           width: frameW,
           height: frameH,
           border: `2px solid ${INK}`,
-          backgroundColor: '#ffffff',
+          backgroundColor: WHITE,
           boxShadow: `8px 8px 0 ${INK}`,
           overflow: 'hidden',
         }}
@@ -363,8 +364,7 @@ export async function renderOgCard({
   const [fonts, mark] = await Promise.all([loadFonts(), loadMark()]);
   const hasAside = Boolean(aside);
   const size = headlineSize(title, hasAside);
-  const stamp =
-    footer ?? siteConfig.locations.map((l) => l.city).join(' · ');
+  const stamp = footer ?? siteConfig.locations.map((l) => l.city).join(' · ');
 
   return new ImageResponse(
     (
@@ -385,7 +385,7 @@ export async function renderOgCard({
             width: '100%',
             height: '100%',
             padding: '36px 56px 32px',
-            borderLeft: `20px solid ${GREEN}`,
+            borderLeft: `20px solid ${ROSE}`,
             backgroundColor: IVORY,
           }}
         >
@@ -399,18 +399,7 @@ export async function renderOgCard({
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain img only */}
-              <img alt='' src={mark} width={42} height={42} />
-              <span
-                style={{
-                  fontFamily: 'Fraunces',
-                  fontWeight: 700,
-                  fontSize: 28,
-                  letterSpacing: -0.5,
-                  color: INK,
-                }}
-              >
-                Bullah Labs
-              </span>
+              <img alt='Bullah Labs' src={mark} width={126} height={54} />
             </div>
             <span
               style={{
@@ -449,7 +438,7 @@ export async function renderOgCard({
                   fontFamily: 'IBM Plex Mono',
                   fontWeight: 600,
                   fontSize: 20,
-                  color: GREEN_TEXT,
+                  color: ROSE_TEXT,
                 }}
               >
                 [ {kicker} ]
@@ -489,7 +478,7 @@ export async function renderOgCard({
             }}
           >
             <span>{stamp}</span>
-            <span style={{ color: GREEN_TEXT }}>bullahlabs.com</span>
+            <span style={{ color: ROSE_TEXT }}>bullahlabs.com</span>
           </div>
         </div>
       </div>

@@ -200,7 +200,7 @@ export function CourseSignup({
             dark
               ? 'border-white/20 bg-[hsl(var(--ink-2))] text-white placeholder:text-white/40'
               : 'border-line bg-surface text-ink placeholder:text-muted-foreground',
-            error && 'border-red-400',
+            error && 'border-destructive',
           )}
         />
         {/* Honeypot */}
@@ -231,7 +231,7 @@ export function CourseSignup({
         </button>
       </div>
       {error ? (
-        <p id={`${id}-error`} className='mt-2 text-xs text-red-400'>
+        <p id={`${id}-error`} className='mt-2 text-xs text-destructive'>
           {error}
         </p>
       ) : consent ? (

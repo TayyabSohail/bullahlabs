@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
+import { rgb01 } from '@/styles/colors';
+
 import { cn } from '@/lib/utils';
 
 interface FluidInkProps {
@@ -120,13 +122,19 @@ void main() {
   fragColor = vec4(c, 1.0);
 }`;
 
-/* Absorption colours (1 - rgb): emerald, teal, mint and a little ink. */
+/* Absorption colours (1 - rgb): Dusty Rose, a deeper rose, a light rose
+   and a little Deep Plum. */
+const absorb = (rgb: [number, number, number]): [number, number, number] => [
+  1 - rgb[0],
+  1 - rgb[1],
+  1 - rgb[2],
+];
 const PALETTE: [number, number, number][] = [
-  [0.937, 0.275, 0.494],
-  [0.949, 0.42, 0.467],
-  [0.569, 0.094, 0.282],
-  [0.937, 0.275, 0.494],
-  [0.7, 0.7, 0.7],
+  absorb(rgb01('brand')),
+  absorb(rgb01('brand-strong')),
+  absorb(rgb01('brand-2')),
+  absorb(rgb01('brand')),
+  absorb(rgb01('ink')).map((v) => v * 0.85) as [number, number, number],
 ];
 
 const SIM_RESOLUTION = 144;
@@ -167,13 +175,13 @@ interface Program {
 
 /**
  * Ink-on-paper fluid simulation behind the hero. The pointer stirs the
- * fluid and leaves emerald ink; when nobody is moving, the field stirs
+ * fluid and leaves rose ink; when nobody is moving, the field stirs
  * itself so the page is never still. Needs WebGL2 with float render
  * targets; otherwise it renders nothing and the paper shows through.
  */
 export function FluidInk({
   className,
-  paper = [0.961, 0.961, 0.953],
+  paper = rgb01('background'),
 }: FluidInkProps) {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -215,7 +223,8 @@ export function FluidInk({
       const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
       for (let i = 0; i < count; i++) {
         const info = gl.getActiveUniform(program, i);
-        if (info) uniforms[info.name] = gl.getUniformLocation(program, info.name);
+        if (info)
+          uniforms[info.name] = gl.getUniformLocation(program, info.name);
       }
       return { program, uniforms };
     };
@@ -363,11 +372,35 @@ export function FluidInk({
     const initFramebuffers = () => {
       const sim = resolution(SIM_RESOLUTION);
       const dyeRes = resolution(DYE_RESOLUTION);
-      dye = createDouble(dyeRes.width, dyeRes.height, gl.RGBA16F, gl.RGBA, gl.LINEAR);
-      velocity = createDouble(sim.width, sim.height, gl.RG16F, gl.RG, gl.LINEAR);
-      divergence = createFbo(sim.width, sim.height, gl.R16F, gl.RED, gl.NEAREST);
+      dye = createDouble(
+        dyeRes.width,
+        dyeRes.height,
+        gl.RGBA16F,
+        gl.RGBA,
+        gl.LINEAR,
+      );
+      velocity = createDouble(
+        sim.width,
+        sim.height,
+        gl.RG16F,
+        gl.RG,
+        gl.LINEAR,
+      );
+      divergence = createFbo(
+        sim.width,
+        sim.height,
+        gl.R16F,
+        gl.RED,
+        gl.NEAREST,
+      );
       curl = createFbo(sim.width, sim.height, gl.R16F, gl.RED, gl.NEAREST);
-      pressure = createDouble(sim.width, sim.height, gl.R16F, gl.RED, gl.NEAREST);
+      pressure = createDouble(
+        sim.width,
+        sim.height,
+        gl.R16F,
+        gl.RED,
+        gl.NEAREST,
+      );
     };
 
     const resize = () => {
@@ -492,7 +525,11 @@ export function FluidInk({
       blit(curl);
 
       gl.useProgram(vorticityP.program);
-      gl.uniform2f(vorticityP.uniforms.texelSize, velocity.texelX, velocity.texelY);
+      gl.uniform2f(
+        vorticityP.uniforms.texelSize,
+        velocity.texelX,
+        velocity.texelY,
+      );
       gl.uniform1i(vorticityP.uniforms.uVelocity, bind(velocity.read, 0));
       gl.uniform1i(vorticityP.uniforms.uCurl, bind(curl, 1));
       gl.uniform1f(vorticityP.uniforms.curl, CURL_STRENGTH);
@@ -501,7 +538,11 @@ export function FluidInk({
       velocity.swap();
 
       gl.useProgram(divergenceP.program);
-      gl.uniform2f(divergenceP.uniforms.texelSize, velocity.texelX, velocity.texelY);
+      gl.uniform2f(
+        divergenceP.uniforms.texelSize,
+        velocity.texelX,
+        velocity.texelY,
+      );
       gl.uniform1i(divergenceP.uniforms.uVelocity, bind(velocity.read, 0));
       blit(divergence);
 
@@ -513,7 +554,11 @@ export function FluidInk({
       pressure.swap();
 
       gl.useProgram(pressureP.program);
-      gl.uniform2f(pressureP.uniforms.texelSize, velocity.texelX, velocity.texelY);
+      gl.uniform2f(
+        pressureP.uniforms.texelSize,
+        velocity.texelX,
+        velocity.texelY,
+      );
       gl.uniform1i(pressureP.uniforms.uDivergence, bind(divergence, 0));
       for (let i = 0; i < PRESSURE_ITERATIONS; i++) {
         gl.uniform1i(pressureP.uniforms.uPressure, bind(pressure.read, 1));
@@ -522,14 +567,22 @@ export function FluidInk({
       }
 
       gl.useProgram(gradientP.program);
-      gl.uniform2f(gradientP.uniforms.texelSize, velocity.texelX, velocity.texelY);
+      gl.uniform2f(
+        gradientP.uniforms.texelSize,
+        velocity.texelX,
+        velocity.texelY,
+      );
       gl.uniform1i(gradientP.uniforms.uPressure, bind(pressure.read, 0));
       gl.uniform1i(gradientP.uniforms.uVelocity, bind(velocity.read, 1));
       blit(velocity.write);
       velocity.swap();
 
       gl.useProgram(advectP.program);
-      gl.uniform2f(advectP.uniforms.texelSize, velocity.texelX, velocity.texelY);
+      gl.uniform2f(
+        advectP.uniforms.texelSize,
+        velocity.texelX,
+        velocity.texelY,
+      );
       gl.uniform1i(advectP.uniforms.uVelocity, bind(velocity.read, 0));
       gl.uniform1i(advectP.uniforms.uSource, bind(velocity.read, 0));
       gl.uniform1f(advectP.uniforms.dt, dt);

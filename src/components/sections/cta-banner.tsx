@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 
 import { Reveal } from '@/components/motion/reveal';
@@ -60,7 +61,7 @@ export function CtaBanner({
                 className='bl-btn bl-btn-primary inline-flex h-12 items-center gap-3 px-6'
               >
                 {t.button}
-                <span className='h-2.5 w-2.5 bg-white' />
+                <ArrowUpRight className='h-4 w-4' aria-hidden='true' />
               </Link>
             )}
           </Reveal>

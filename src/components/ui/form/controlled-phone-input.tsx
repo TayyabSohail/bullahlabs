@@ -118,7 +118,7 @@ function PhoneInput<TFieldValues extends object>({
         />
       </div>
       {isErrors && (
-        <div className='mt-2 text-sm text-red-500 dark:text-red-900'>
+        <div className='mt-2 text-sm text-destructive'>
           {form.getFieldState(phoneName).error?.message}
           {form.getFieldState(codeName).error?.message?.padStart(2, ' ')}
         </div>

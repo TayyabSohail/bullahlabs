@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react';
 
+import { colors } from '@/styles/colors';
+
 interface TrailPoint {
   x: number;
   y: number;
@@ -13,12 +15,12 @@ const TRAIL_MS = 140;
 const TRAIL_LENGTH = 28;
 const MAX_POINTS = 16;
 
-/* The pointer itself: a plain emerald dot, eight pixels across. */
+/* The pointer itself: a plain rose dot, eight pixels across. */
 const DOT_RADIUS = 4;
 
 /**
- * Replaces the native pointer with a plain emerald dot on fine-pointer
- * devices and draws a hairline emerald trail behind it: one pixel wide, a
+ * Replaces the native pointer with a plain rose dot on fine-pointer
+ * devices and draws a hairline rose trail behind it: one pixel wide, a
  * few dozen pixels long at most, and gone within a fraction of a second of
  * the pointer stopping. The dot sits exactly where the pointer is, with no
  * easing. Elements marked `data-cursor="view"` (or `view:LABEL`) get a small
@@ -26,8 +28,11 @@ const DOT_RADIUS = 4;
  */
 export function Cursor() {
   useEffect(() => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches)
+      return;
+    const reduce = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
 
     const canvas = document.createElement('canvas');
     canvas.className = 'bl-cursor';
@@ -42,8 +47,11 @@ export function Cursor() {
     root.classList.add('bl-no-cursor');
 
     const styles = getComputedStyle(document.documentElement);
-    const brand = styles.getPropertyValue('--brand').trim() || '160 84% 39%';
+    const brand =
+      styles.getPropertyValue('--brand-strong').trim() ||
+      colors['brand-strong'];
     const brandAt = (alpha: number) => `hsl(${brand} / ${alpha})`;
+    const white = styles.getPropertyValue('--white').trim() || colors.white;
 
     let dpr = 1;
     const resize = () => {
@@ -143,13 +151,19 @@ export function Cursor() {
       ctx.beginPath();
       ctx.moveTo(x + radius, y);
       ctx.lineTo(x + width - radius, y);
-      ctx.arc(x + width - radius, y + radius, radius, -Math.PI / 2, Math.PI / 2);
+      ctx.arc(
+        x + width - radius,
+        y + radius,
+        radius,
+        -Math.PI / 2,
+        Math.PI / 2,
+      );
       ctx.lineTo(x + radius, y + height);
       ctx.arc(x + radius, y + radius, radius, Math.PI / 2, Math.PI * 1.5);
       ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      ctx.fillStyle = `hsl(${white} / ${alpha})`;
       ctx.fillText(state.label, x + 8, y + radius + 0.5);
     };
 

@@ -70,7 +70,7 @@ export function ControlledSelect<TFieldValues extends FieldValues>({
                       field.value
                     )
                   ) : (
-                    <span className='text-neutral-400'>{placeholder}</span>
+                    <span className='text-muted-foreground'>{placeholder}</span>
                   )}
                 </p>
               </SelectTrigger>

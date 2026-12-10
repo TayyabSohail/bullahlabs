@@ -10,13 +10,13 @@ const communities = [
     key: 'reddit',
     icon: FaRedditAlien,
     href: siteConfig.community.reddit,
-    iconClassName: 'border-[#ff4500] bg-[#ff4500]',
+    iconClassName: 'border-reddit bg-reddit',
   },
   {
     key: 'discord',
     icon: FaDiscord,
     href: siteConfig.community.discord,
-    iconClassName: 'border-[#5865f2] bg-[#5865f2]',
+    iconClassName: 'border-discord bg-discord',
   },
 ] as const;
 

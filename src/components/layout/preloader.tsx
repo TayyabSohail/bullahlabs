@@ -18,7 +18,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 /**
  * First-load intro: a black curtain. The wordmark rises letter by letter inside
  * four corner brackets that draw in around it, a blocky retro loader fills
- * cell by cell as a counter runs to 100, the mark flashes brand green at 100,
+ * cell by cell as a counter runs to 100, the mark flashes brand rose at 100,
  * then the curtain lifts.
  *
  * It runs whenever the homepage is loaded directly or refreshed. Client-side

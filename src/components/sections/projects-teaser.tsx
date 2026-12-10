@@ -175,7 +175,7 @@ export function ProjectsTeaser({
                               type='button'
                               onClick={() => move(1)}
                               aria-label={t.next}
-                              className='flex h-10 w-10 items-center justify-center bg-ink text-white transition-colors hover:bg-brand'
+                              className='flex h-10 w-10 items-center justify-center bg-ink text-white transition-colors hover:bg-brand hover:text-ink'
                             >
                               <ArrowRight className='h-4 w-4' />
                             </button>

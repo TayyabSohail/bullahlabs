@@ -3,55 +3,22 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------------- */
-/* Design tokens: one light theme.                                            */
-/* Pale sky page, near-black ink, hairline grid, a single emerald signal      */
-/* colour. Sections alternate between two light bands, sky and peach, that   */
-/* contrast with each other; cards are near-ivory paper on both.             */
+/* Design tokens: one light theme, from the Bullah Labs brand guideline.     */
+/*                                                                           */
+/* COLOURS ARE NOT DEFINED HERE. Every colour lives in src/styles/colors.ts; */
+/* tailwind.config.ts writes them onto :root as CSS variables (--ink,        */
+/* --brand, --band-hero, ...). This file only ever uses those variables,     */
+/* never a literal colour.                                                   */
+/*                                                                           */
+/* Dusty Rose is too light for small text on blush (2.4:1), so it is used    */
+/* for fills, rings and decoration; small accent text uses --brand-text, a   */
+/* deeper rose of the same hue (5.9:1 on the page).                          */
 /* ------------------------------------------------------------------------- */
 @layer base {
   :root {
-    /* Soft blue-grey page, warm near-black ink. */
-    --background: 200 35% 96%;
-    --foreground: 28 14% 9%;
-    --card: 45 40% 98%;
-    --card-foreground: 28 14% 9%;
-    --popover: 45 40% 98%;
-    --popover-foreground: 28 14% 9%;
-    --primary: 28 14% 9%;
-    --primary-foreground: 45 40% 98%;
-    --secondary: 200 25% 92%;
-    --secondary-foreground: 28 12% 12%;
-    --muted: 200 22% 92%;
-    --muted-foreground: 28 8% 36%;
-    --accent: 200 25% 91%;
-    --accent-foreground: 28 14% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 28 14% 9%;
-    --input: 210 10% 58%;
-    --ring: 160 84% 39%;
     --radius: 0;
-
-    --brand: 160 84% 39%;
-    --brand-2: 158 64% 52%;
-    --brand-strong: 161 94% 30%;
-    --brand-foreground: 0 0% 100%;
-    --brand-text: 161 94% 27%;
-    --brand-soft: 150 40% 90%;
-    --warm: 18 100% 62%;
-    --ink: 28 14% 9%;
-    --ink-2: 28 12% 14%;
-    --surface: 45 40% 98%;
-    --surface-2: 200 25% 92%;
-    --line: 28 14% 9%;
+    /* Opacity of the hairline borders drawn in --line. */
     --line-alpha: 0.3;
-
-    /* Two band tints that contrast with each other: the page sky and a
-       soft peach. Light, never white. */
-    --band-sky: 200 35% 96%;
-    --band-peach: 24 55% 94%;
-    /* The hero sheet on every page: a mint a step deeper than brand-soft. */
-    --band-hero: 152 44% 88%;
   }
 
   * {
@@ -60,7 +27,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 7rem;
     scrollbar-gutter: stable;
     -webkit-tap-highlight-color: transparent;
   }
@@ -112,10 +79,13 @@
     font-variation-settings: 'opsz' 48;
   }
 
-  /* Highlighted word inside a headline: emerald italic. */
+  /* Highlighted word inside a headline: rose italic, as in the brand
+     mockup. Exact Dusty Rose is too faint at 2:1 on the hero sheet, so
+     headlines use brand-strong, one step deeper (3:1+, readable as large
+     text) and still unmistakably the brand rose. */
   .bl-accent,
   .bl-gradient-text {
-    @apply text-brand-text;
+    @apply text-brand-strong;
     font-style: italic;
     font-variation-settings: 'opsz' 48;
   }
@@ -279,7 +249,7 @@
   }
 
   /* Site-wide action hierarchy, ported from the portfolio. The secondary
-     fills upward with ink on hover; the primary is solid emerald that drains
+     fills upward with ink on hover; the primary is solid Dusty Rose that drains
      downward, then refills when the pointer leaves. */
   .bl-btn {
     @apply font-sans text-xs font-semibold tracking-[0.025em];
@@ -307,15 +277,19 @@
   }
   /* The primary drains downward on hover (the fill retreats to the bottom
      edge); the ink button drains the other way, upward to its top edge. */
+  /* Dusty Rose with Deep Plum text. On hover the rose drains away to reveal
+     plum with blush text; the rose border stays, so the button reads on
+     both the blush page and the plum panels. */
   .bl-btn-primary {
     border: 1px solid hsl(var(--brand));
     color: hsl(var(--brand-foreground));
+    background-color: hsl(var(--ink));
     background-image: linear-gradient(hsl(var(--brand)), hsl(var(--brand)));
     background-position: bottom;
     background-size: 100% 100%;
   }
   .bl-btn-primary:hover {
-    color: hsl(var(--brand-text));
+    color: hsl(var(--primary-foreground));
     border-color: hsl(var(--brand));
     background-size: 100% 0%;
   }
@@ -362,11 +336,11 @@
   .bl-phone {
     border-radius: 14% / 6.5%;
     padding: 2.6%;
-    background: #101015;
-    border: 1px solid hsl(0 0% 0% / 0.3);
+    background: hsl(var(--device));
+    border: 1px solid hsl(var(--black) / 0.3);
     box-shadow:
-      inset 0 0 0 1px hsl(0 0% 100% / 0.08),
-      0 40px 70px -30px rgba(20, 19, 26, 0.6);
+      inset 0 0 0 1px hsl(var(--white) / 0.08),
+      0 40px 70px -30px hsl(var(--ink) / 0.6);
   }
   .bl-phone-screen {
     border-radius: 11.5% / 5.3%;
@@ -379,19 +353,19 @@
     height: 2.9%;
     transform: translateX(-50%);
     border-radius: 999px;
-    background: #101015;
+    background: hsl(var(--device));
   }
   .bl-phone-button {
     position: absolute;
     width: 1.2%;
     border-radius: 2px;
-    background: #1c1c22;
+    background: hsl(var(--device-2));
   }
   .bl-phone-button-left {
     left: -1.2%;
     top: 22%;
     height: 8%;
-    box-shadow: 0 12% 0 0 #1c1c22;
+    box-shadow: 0 12% 0 0 hsl(var(--device-2));
   }
   .bl-phone-button-right {
     right: -1.2%;
@@ -540,7 +514,7 @@
   height: 12px;
   margin-top: 4px;
   background: hsl(var(--brand));
-  border: 2px solid #fff;
+  border: 2px solid hsl(var(--white));
   border-radius: 9999px;
   transform: scale(0);
   transition: transform 160ms ease;
@@ -549,7 +523,7 @@
   width: 12px;
   height: 12px;
   background: hsl(var(--brand));
-  border: 2px solid #fff;
+  border: 2px solid hsl(var(--white));
   border-radius: 9999px;
   transform: scale(0);
   transition: transform 160ms ease;
@@ -605,7 +579,7 @@
   /* Alternating section bands so the page is not one flat sheet. */
   .bl-band-ink {
     background: hsl(var(--ink));
-    color: #fff;
+    color: hsl(var(--white));
   }
 
   /* Pointer spotlight: a radial glow that follows the cursor inside a card.
@@ -670,14 +644,14 @@
     z-index: 1;
   }
 
-  /* Dark plate behind a device mockup, tinted by the project colour. */
+  /* Dark plate behind a device mockup, lit by a Dusty Rose glow. */
   .bl-plate {
     position: relative;
     overflow: hidden;
     background:
       radial-gradient(
         70% 80% at 50% 110%,
-        var(--plate-accent, hsl(var(--brand))) 0%,
+        hsl(var(--brand) / 0.4) 0%,
         transparent 65%
       ),
       linear-gradient(180deg, hsl(var(--ink-2)), hsl(var(--ink)));
@@ -688,8 +662,8 @@
     inset: 0;
     opacity: 0.5;
     background-image:
-      linear-gradient(to right, hsl(0 0% 100% / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(0 0% 100% / 0.05) 1px, transparent 1px);
+      linear-gradient(to right, hsl(var(--white) / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--white) / 0.05) 1px, transparent 1px);
     background-size: 32px 32px;
     mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
   }
@@ -733,8 +707,8 @@
     z-index: -3;
     opacity: 0.36;
     background-image:
-      linear-gradient(to right, hsl(0 0% 100% / 0.075) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(0 0% 100% / 0.075) 1px, transparent 1px);
+      linear-gradient(to right, hsl(var(--white) / 0.075) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--white) / 0.075) 1px, transparent 1px);
     background-size: 38px 38px;
     mask-image: radial-gradient(ellipse at 50% 45%, black, transparent 72%);
   }
@@ -786,7 +760,7 @@
     position: absolute;
     display: flex;
     flex-direction: column;
-    border: 1px solid hsl(0 0% 100% / 0.18);
+    border: 1px solid hsl(var(--white) / 0.18);
     background: hsl(var(--ink-2) / 0.92);
     box-shadow: 0 22px 45px -32px black;
     backdrop-filter: blur(10px);
@@ -836,7 +810,7 @@
     margin-top: 0.65rem;
     font-size: 0.72rem;
     line-height: 1.45;
-    color: hsl(0 0% 100% / 0.62);
+    color: hsl(var(--white) / 0.62);
   }
   .bl-mission-core {
     left: 50%;
@@ -886,8 +860,8 @@
     right: 0;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid hsl(0 0% 100% / 0.15);
-    background: hsl(0 0% 100% / 0.04);
+    border-top: 1px solid hsl(var(--white) / 0.15);
+    background: hsl(var(--white) / 0.04);
   }
   .bl-mission-benefits div {
     display: flex;
@@ -899,7 +873,7 @@
     color: hsl(var(--brand-2));
   }
   .bl-mission-benefits div + div {
-    border-left: 1px solid hsl(0 0% 100% / 0.12);
+    border-left: 1px solid hsl(var(--white) / 0.12);
   }
   .bl-mission-benefits span:last-child {
     font-family: var(--font-mono), ui-monospace, monospace;
@@ -1066,7 +1040,7 @@
   fill: hsl(var(--ink));
 }
 .bl-map-box[data-tone='ink'] .bl-map-label {
-  fill: #ffffff;
+  fill: hsl(var(--white));
 }
 .bl-map-box[data-tone='brand'] .bl-map-box-face {
   fill: hsl(var(--brand));
@@ -1075,7 +1049,7 @@
   fill: hsl(var(--ink));
 }
 .bl-map-box[data-tone='warm'] .bl-map-box-face {
-  fill: hsl(24 100% 88%);
+  fill: hsl(var(--brand-soft));
 }
 /* The stop the task is at lifts a little: its shadow grows. */
 .bl-map-box[data-active] .bl-map-box-shadow {
@@ -1148,7 +1122,7 @@
   transition: fill 0.3s ease;
 }
 .bl-map-switch[data-on] .bl-map-switch-mark {
-  fill: #ffffff;
+  fill: hsl(var(--white));
 }
 .bl-map-switch-label {
   fill: hsl(var(--ink));
@@ -1267,7 +1241,7 @@
   fill: hsl(var(--brand));
 }
 .bl-map-task[data-tone='paper'] .bl-map-task-face {
-  fill: #ffffff;
+  fill: hsl(var(--white));
 }
 .bl-map-ghost rect {
   fill: hsl(var(--surface));
@@ -1506,8 +1480,8 @@
   transition: background-position 120ms linear;
 }
 
-/* Pointer: effects/cursor.tsx draws a plain emerald dot and a hairline
-   emerald trail behind it on this fixed canvas. While the canvas is mounted
+/* Pointer: effects/cursor.tsx draws a plain rose dot and a hairline
+   rose trail behind it on this fixed canvas. While the canvas is mounted
    (fine-pointer devices only) the native cursor is hidden everywhere. */
 .bl-cursor {
   position: fixed;
@@ -1576,7 +1550,7 @@ main > section.bl-band-stone.bl-band-sky {
   background-color: hsl(var(--band-sky));
 }
 
-/* Hero paper: an irregular wash of ink, mint and warm paper. The soft,
+/* Hero paper: an irregular wash of plum, rose and blush paper. The soft,
    slightly off-centre shapes are deliberately quieter and more human than
    a technical grid, while still giving every opening a shared identity. */
 .bl-hero {
@@ -1767,7 +1741,7 @@ body::after {
   border: 1px solid hsl(var(--ink));
   box-shadow:
     inset -2px -2px 0 0 hsl(var(--ink) / 0.45),
-    inset 2px 2px 0 0 hsl(0 0% 100%);
+    inset 2px 2px 0 0 hsl(var(--white));
 }
 ::-webkit-scrollbar-corner {
   background: hsl(var(--background));
@@ -1791,7 +1765,7 @@ textarea {
 }
 
 /* Our DNA: value and office cards are ruled boxes that still answer the
-   pointer (lift onto a deeper shadow, faint emerald tint) without being
+   pointer (lift onto a deeper shadow, faint rose tint) without being
    links. The verse carries a rubber-stamp date, and office cards a status
    dot that rings while that office is open. */
 .bl-card-lift {

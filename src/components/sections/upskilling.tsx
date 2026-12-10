@@ -1,10 +1,4 @@
-import {
-  ArrowRight,
-  CircleDollarSign,
-  ShieldCheck,
-  Sparkles,
-  TrendingUp,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 import { BookCallButton } from '@/components/contact/book-call-button';
@@ -174,7 +168,7 @@ export function UpskillingTrainings({ dict }: SectionProps) {
 
   return (
     <>
-      <section className='border-y border-ink/15 !bg-none bg-[hsl(var(--band-peach))] py-12 sm:py-16 lg:py-20'>
+      <section className='border-y border-ink/15 bg-[hsl(var(--band-peach))] !bg-none py-12 sm:py-16 lg:py-20'>
         <div className='bl-container'>
           <div className='grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-14'>
             <div>
@@ -209,14 +203,7 @@ export function UpskillingTrainings({ dict }: SectionProps) {
                 </div>
               </div>
               <div className='mt-7 grid gap-3 sm:grid-cols-2 sm:gap-4'>
-                {t.benefits.map(([title, description], index) => {
-                  const BenefitIcon = [
-                    Sparkles,
-                    CircleDollarSign,
-                    ShieldCheck,
-                    TrendingUp,
-                  ][index];
-
+                {t.benefits.map(([title, description]) => {
                   return (
                     <div
                       key={title}
@@ -224,8 +211,7 @@ export function UpskillingTrainings({ dict }: SectionProps) {
                         'group min-h-32 rounded-xl bg-white/[0.045] p-5 transition-colors hover:bg-white/[0.075] sm:min-h-36 sm:p-6',
                       )}
                     >
-                      <BenefitIcon className='h-4 w-4 text-brand-2' aria-hidden='true' />
-                      <h3 className='bl-display mt-5 text-xl leading-tight text-white sm:text-2xl'>
+                      <h3 className='bl-display text-xl leading-tight text-white sm:text-2xl'>
                         {title}
                       </h3>
                       <p className='mt-2 max-w-[24ch] text-sm leading-relaxed text-white/60'>

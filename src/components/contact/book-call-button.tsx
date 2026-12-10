@@ -5,6 +5,8 @@ import { CalendarDays } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 
+import { hex } from '@/styles/colors';
+
 import { track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
@@ -16,8 +18,10 @@ const NAMESPACE = 'bullahlabs-book';
 /** The modal is shared, so every button on the page shares one listener. */
 let bookingListenerAdded = false;
 
-/** Matches `--brand` in globals.css (emerald-500). */
-const BRAND = '#10b981';
+/** Deep Plum on the light calendar, Dusty Rose on the dark one, so selected
+ *  dates and buttons always read clearly. Cal.com needs hex values. */
+const BRAND_LIGHT = hex('ink');
+const BRAND_DARK = hex('brand');
 
 interface BookCallButtonProps {
   /** Bare Cal.com handle, "username" or "username/event". */
@@ -54,8 +58,8 @@ export function BookCallButton({
         theme: 'light',
         hideEventTypeDetails: false,
         cssVarsPerTheme: {
-          light: { 'cal-brand': BRAND },
-          dark: { 'cal-brand': BRAND },
+          light: { 'cal-brand': BRAND_LIGHT },
+          dark: { 'cal-brand': BRAND_DARK },
         },
       });
       // Fetch the booking page early so the modal opens without a blank wait.

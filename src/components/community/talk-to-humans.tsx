@@ -26,8 +26,8 @@ const places = [
     detail: 'r/AI_Conscious · ask the "dumb" questions, nobody judges',
     href: siteConfig.community.reddit,
     icon: FaRedditAlien,
-    className: 'border-[#ff4500] bg-[#fff7f2] hover:bg-[#ffece2]',
-    iconClassName: 'bg-[#ff4500]',
+    className: 'border-reddit bg-reddit-soft hover:bg-reddit-tint',
+    iconClassName: 'bg-reddit',
   },
   {
     key: 'discord',
@@ -35,8 +35,8 @@ const places = [
     detail: 'Bullah Labs server · swap what works, skip what wastes',
     href: siteConfig.community.discord,
     icon: FaDiscord,
-    className: 'border-[#5865f2] bg-[#f5f5ff] hover:bg-[#ebebff]',
-    iconClassName: 'bg-[#5865f2]',
+    className: 'border-discord bg-discord-soft hover:bg-discord-tint',
+    iconClassName: 'bg-discord',
   },
 ];
 

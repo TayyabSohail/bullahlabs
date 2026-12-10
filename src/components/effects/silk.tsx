@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
+import { rgb01 } from '@/styles/colors';
+
 import { cn } from '@/lib/utils';
 
 interface SilkProps {
@@ -11,6 +13,14 @@ interface SilkProps {
   /** Animation speed multiplier. */
   speed?: number;
 }
+
+/* The silk takes the page colour: Soft Blush, normalised so the brightest
+   channel is 1 and the ridges keep their full range. */
+const SILK_TINT = (() => {
+  const rgb = rgb01('background');
+  const max = Math.max(...rgb);
+  return `vec3(${rgb.map((v) => (v / max).toFixed(3)).join(', ')})`;
+})();
 
 const VERT = `
 attribute vec2 a_position;
@@ -49,13 +59,13 @@ void main() {
   float v = 0.86 + 0.05 * broad + 0.07 * ridge2 + 0.10 * ridge + grain;
   v = clamp(v * u_bright, 0.0, 1.0);
 
-  vec3 col = vec3(v * 0.985, v * 0.985, v * 0.975);
+  vec3 col = v * ${SILK_TINT};
   gl_FragColor = vec4(col, 1.0);
 }
 `;
 
 /**
- * Silk texture rendered in WebGL, in light greys. Used behind the hero and
+ * Silk texture rendered in WebGL, in light blush tones. Used behind the hero and
  * the footer wordmark. Falls back to a flat gradient if WebGL is missing.
  */
 export function Silk({ className, brightness = 1.02, speed = 1 }: SilkProps) {
@@ -148,7 +158,7 @@ export function Silk({ className, brightness = 1.02, speed = 1 }: SilkProps) {
       ref={ref}
       aria-hidden='true'
       className={cn(
-        'pointer-events-none absolute inset-0 h-full w-full bg-gradient-to-b from-[#e9e9e5] to-[#dcdcd7]',
+        'pointer-events-none absolute inset-0 h-full w-full bg-gradient-to-b from-band-peach to-band-hero',
         className,
       )}
     />

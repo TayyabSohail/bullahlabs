@@ -27,7 +27,7 @@ export function HeroTitle({ title, className }: HeroTitleProps) {
             duration: reduceMotion ? 0 : 0.6,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className='bl-accent mt-[0.16em] block origin-left text-brand-text'
+          className='bl-accent mt-[0.16em] block origin-left'
         >
           {promise}
         </motion.span>
