@@ -1,4 +1,6 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+
+import { hex } from '@/styles/colors';
 
 import { SectionHeading } from '@/components/common/section-heading';
 import { AiWorkSnapshot } from '@/components/course/ai-work-snapshot';
@@ -18,6 +20,9 @@ import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
 
 import { paths } from '@/constants/paths';
 import { getDictionary } from '@/i18n/server';
+
+/** The page opens on the Midnight Navy bar and hero. */
+export const viewport: Viewport = { themeColor: hex('ink', 'conscious') };
 
 export const metadata: Metadata = {
   title: 'Conscious AI - Use AI on your terms.',
@@ -50,6 +55,9 @@ export default async function ConsciousAiPage() {
 
   return (
     <>
+      {/* Switches the whole document to the Conscious AI theme (colours in
+          src/styles/colors.ts) while this page is on screen. */}
+      <div data-brand='conscious' hidden />
       <BreadcrumbJsonLd
         items={[
           { name: dict.nav.home, href: paths.home },
@@ -60,7 +68,10 @@ export default async function ConsciousAiPage() {
       <ConsciousAiPrinciples dict={dict} />
       <ConsciousAiNextSteps dict={dict} />
       <ConsciousAiNumbers dict={dict} />
-      <section id='ai-profile' className='bl-section bl-rule bl-band-stone bl-band-sky'>
+      <section
+        id='ai-profile'
+        className='bl-section bl-rule bl-band-stone bl-band-sky'
+      >
         <div className='bl-container'>
           <SectionHeading
             kicker={dict.consciousAiPage.aiProfile.kicker}

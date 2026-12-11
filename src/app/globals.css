@@ -277,20 +277,21 @@
   }
   /* The primary drains downward on hover (the fill retreats to the bottom
      edge); the ink button drains the other way, upward to its top edge. */
-  /* Dusty Rose with Deep Plum text. On hover the rose drains away to reveal
-     plum with blush text; the rose border stays, so the button reads on
-     both the blush page and the plum panels. */
+  /* The action colour (Dusty Rose on the Bullah Labs site, Golden Amber on
+     the Conscious AI page) with ink text. On hover the fill drains away to
+     reveal ink with light text; the border stays, so the button reads on
+     both light pages and dark panels. */
   .bl-btn-primary {
-    border: 1px solid hsl(var(--brand));
-    color: hsl(var(--brand-foreground));
+    border: 1px solid hsl(var(--action));
+    color: hsl(var(--action-foreground));
     background-color: hsl(var(--ink));
-    background-image: linear-gradient(hsl(var(--brand)), hsl(var(--brand)));
+    background-image: linear-gradient(hsl(var(--action)), hsl(var(--action)));
     background-position: bottom;
     background-size: 100% 100%;
   }
   .bl-btn-primary:hover {
     color: hsl(var(--primary-foreground));
-    border-color: hsl(var(--brand));
+    border-color: hsl(var(--action));
     background-size: 100% 0%;
   }
   .bl-btn-ink {

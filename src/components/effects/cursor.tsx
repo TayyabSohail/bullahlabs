@@ -46,11 +46,14 @@ export function Cursor() {
     const root = document.documentElement;
     root.classList.add('bl-no-cursor');
 
+    // A live style object: read on every draw, so the colour follows the
+    // page's theme (the Conscious AI page swaps the tokens).
     const styles = getComputedStyle(document.documentElement);
-    const brand =
-      styles.getPropertyValue('--brand-strong').trim() ||
-      colors['brand-strong'];
-    const brandAt = (alpha: number) => `hsl(${brand} / ${alpha})`;
+    const brandAt = (alpha: number) =>
+      `hsl(${
+        styles.getPropertyValue('--brand-strong').trim() ||
+        colors['brand-strong']
+      } / ${alpha})`;
     const white = styles.getPropertyValue('--white').trim() || colors.white;
 
     let dpr = 1;

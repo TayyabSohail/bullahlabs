@@ -40,6 +40,11 @@ export function Header({ dict }: HeaderProps) {
     setScrolled(latest > 12);
   });
 
+  // The Conscious AI page has its own brand: a Midnight Navy bar carrying
+  // the Conscious AI logo, which is drawn light-on-dark. Its sub-pages keep
+  // the Bullah Labs bar.
+  const conscious = pathname === paths.program;
+
   // Home only matches exactly, so it doesn't light up on every route.
   const isActive = (href: string) =>
     href === paths.home ? pathname === href : pathname.startsWith(href);
@@ -52,24 +57,31 @@ export function Header({ dict }: HeaderProps) {
         // The header is the stacking context for the menu overlay it renders,
         // so while the menu is open it has to sit above the cookie banner
         // (z-60) or the banner covers the menu's CTAs.
-        mobileMenuOpen
-          ? 'z-[70] border-line bg-[hsl(var(--band-peach))]'
-          : // The teams page opens on an ink band, where the ink mark and
-            // links would vanish on a transparent bar. Every other page
-            // opens on the hero sheet, which the bar sits on cleanly.
-            scrolled || pathname.startsWith(paths.teams)
-            ? 'z-50 border-ink/80 bg-[hsl(var(--band-peach))]'
-            : 'z-50 border-transparent bg-transparent',
+        conscious
+          ? cn('border-white/10 bg-ink', mobileMenuOpen ? 'z-[70]' : 'z-50')
+          : mobileMenuOpen
+            ? 'z-[70] border-line bg-[hsl(var(--band-peach))]'
+            : // The teams page opens on an ink band, where the ink mark and
+              // links would vanish on a transparent bar. Every other page
+              // opens on the hero sheet, which the bar sits on cleanly.
+              scrolled || pathname.startsWith(paths.teams)
+              ? 'z-50 border-ink/80 bg-[hsl(var(--band-peach))]'
+              : 'z-50 border-transparent bg-transparent',
       )}
     >
-      <div className='bl-container grid h-20 grid-cols-[minmax(0,1fr)_auto] items-center sm:h-[5.5rem] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]'>
-        <Logo priority className='ml-1.5 sm:ml-3' />
+      <div className='bl-container grid h-20 grid-cols-[minmax(0,1fr)_auto] items-center sm:h-[5.5rem] xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]'>
+        <Logo
+          priority
+          brand={conscious ? 'conscious' : 'bullah'}
+          className='ml-1.5 sm:ml-3'
+        />
 
-        {/* The links, flags and CTA need the width of `lg`; below that the
-            hamburger takes over. */}
+        {/* The links, flags and CTA need the width of `xl` (1280px): in German
+            the links alone run ~590px, so below that the hamburger takes
+            over rather than letting the row collide. */}
         <nav
           aria-label={dict.nav.primary}
-          className='hidden items-center gap-4 lg:flex xl:gap-6'
+          className='hidden items-center gap-6 justify-self-center xl:flex'
         >
           {items.map((item) => {
             const active = isActive(item.href);
@@ -80,10 +92,18 @@ export function Header({ dict }: HeaderProps) {
                 // Lenis animates section links; Next's own jump would fight it.
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'group relative inline-flex items-center font-mono text-xs tracking-[0.02em] transition-colors duration-200',
+                  'group relative inline-flex items-center whitespace-nowrap font-mono text-xs tracking-[0.02em] transition-colors duration-200',
                   active
-                    ? 'font-semibold text-foreground'
-                    : 'font-medium text-muted-foreground hover:text-foreground',
+                    ? cn(
+                        'font-semibold',
+                        conscious ? 'text-white' : 'text-foreground',
+                      )
+                    : cn(
+                        'font-medium',
+                        conscious
+                          ? 'text-white/70 hover:text-white'
+                          : 'text-muted-foreground hover:text-foreground',
+                      ),
                 )}
               >
                 {item.label}
@@ -109,15 +129,32 @@ export function Header({ dict }: HeaderProps) {
               Dropped on the contact page itself, where the calendar is
               already on screen. */}
           {!isActive(paths.contact) && (
-            <LetsTalkButton className='bl-btn bl-btn-ink inline-flex h-10 items-center px-4 sm:px-5'>
+            <LetsTalkButton
+              className={cn(
+                'bl-btn inline-flex h-10 items-center px-4 sm:px-5',
+                // Golden Amber on the navy bar, as in the Conscious AI mockup.
+                conscious ? 'bl-btn-primary' : 'bl-btn-ink',
+              )}
+            >
               {dict.nav.cta}
             </LetsTalkButton>
           )}
-          <span aria-hidden className='hidden h-6 w-px bg-ink/15 lg:block' />
+          <span
+            aria-hidden
+            className={cn(
+              'hidden h-6 w-px xl:block',
+              conscious ? 'bg-white/20' : 'bg-ink/15',
+            )}
+          />
           <LocaleSwitcher
             current={dict.locale}
             label={dict.nav.language}
-            className='hidden sm:inline-flex'
+            className={cn(
+              'hidden sm:inline-flex',
+              // Light-on-navy on the Conscious AI bar.
+              conscious &&
+                'border-white/25 bg-white/10 hover:border-white/50 data-[state=open]:border-white/60 data-[state=open]:bg-white/20 [&>svg]:text-white/70',
+            )}
           />
           <MobileMenu dict={dict} onOpenChange={setMobileMenuOpen} />
         </div>

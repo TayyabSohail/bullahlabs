@@ -31,7 +31,7 @@ interface MobileMenuProps {
 export function MobileMenu({
   dict,
   onOpenChange,
-  className = 'lg:hidden',
+  className = 'xl:hidden',
 }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();

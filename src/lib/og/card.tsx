@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { hex } from '@/styles/colors';
+import { hex, type ThemeName } from '@/styles/colors';
 
 import { siteConfig } from '@/config/site';
 
@@ -23,7 +23,6 @@ export const OG_SIZE = { width: 1200, height: 630 } as const;
    tokens from src/styles/colors.ts. */
 const INK = hex('ink');
 const IVORY = hex('background');
-const PEACH = hex('band-peach');
 const ROSE = hex('brand');
 const ROSE_TEXT = hex('brand-text');
 const MUTED = hex('muted-foreground');
@@ -171,10 +170,14 @@ function Headline({
   title,
   accent = [],
   size,
+  color = INK,
+  accentColor = ROSE_TEXT,
 }: {
   title: string;
   accent?: number[];
   size: number;
+  color?: string;
+  accentColor?: string;
 }) {
   const words = title.split(/\s+/);
   return (
@@ -192,7 +195,7 @@ function Headline({
         fontSize: size,
         lineHeight: 1.02,
         letterSpacing: -size * 0.03,
-        color: INK,
+        color,
       }}
     >
       {words.map((word, i) => (
@@ -200,7 +203,7 @@ function Headline({
           key={`${word}-${i}`}
           style={
             accent.includes(i)
-              ? { color: ROSE_TEXT, fontStyle: 'italic' }
+              ? { color: accentColor, fontStyle: 'italic' }
               : undefined
           }
         >
@@ -212,7 +215,13 @@ function Headline({
 }
 
 /** The planet's tab from the hero, boiled down to its three rows. */
-function Receipt() {
+function Receipt({ theme = 'bullah' }: { theme?: ThemeName } = {}) {
+  const ink = hex('ink', theme);
+  const paper = hex('background', theme);
+  const head = hex('band-peach', theme);
+  const fill = hex('brand', theme);
+  const accentText = hex('brand-text', theme);
+  const muted = hex('muted-foreground', theme);
   const rows: [string, string, string][] = [
     ['Tokens', '288,000,000', '9,600,000'],
     ['Money', '$ 4,320', '$ 96'],
@@ -225,10 +234,10 @@ function Receipt() {
         display: 'flex',
         flexDirection: 'column',
         width: 348,
-        border: `2px solid ${INK}`,
-        backgroundColor: IVORY,
-        boxShadow: `8px 8px 0 ${INK}`,
-        color: INK,
+        border: `2px solid ${ink}`,
+        backgroundColor: paper,
+        boxShadow: `8px 8px 0 ${ink}`,
+        color: ink,
       }}
     >
       <div
@@ -237,13 +246,13 @@ function Receipt() {
           display: 'flex',
           justifyContent: 'space-between',
           padding: '14px 18px',
-          borderBottom: `2px solid ${INK}`,
-          backgroundColor: PEACH,
+          borderBottom: `2px solid ${ink}`,
+          backgroundColor: head,
           fontSize: 15,
         }}
       >
         <span>Receipt · the planet&apos;s tab</span>
-        <span style={{ color: MUTED }}>1 yr</span>
+        <span style={{ color: muted }}>1 yr</span>
       </div>
       <div
         style={{
@@ -252,12 +261,12 @@ function Receipt() {
           justifyContent: 'space-between',
           padding: '12px 18px 0',
           fontSize: 13,
-          color: MUTED,
+          color: muted,
         }}
       >
         <span style={{ width: 80 }}></span>
         <span style={{ width: 118 }}>Usual</span>
-        <span style={{ width: 102, color: ROSE_TEXT }}>Conscious</span>
+        <span style={{ width: 102, color: accentText }}>Conscious</span>
       </div>
       {rows.map(([label, usual, lean]) => (
         <div
@@ -268,11 +277,11 @@ function Receipt() {
             justifyContent: 'space-between',
             padding: '10px 18px',
             fontSize: 16,
-            borderBottom: `1px dashed ${INK}`,
+            borderBottom: `1px dashed ${ink}`,
           }}
         >
           <span style={{ width: 80 }}>{label}</span>
-          <span style={{ width: 118, color: MUTED }}>{usual}</span>
+          <span style={{ width: 118, color: muted }}>{usual}</span>
           <span style={{ width: 102, fontWeight: 600 }}>{lean}</span>
         </div>
       ))}
@@ -291,8 +300,8 @@ function Receipt() {
           style={{
             display: 'flex',
             padding: '4px 12px',
-            backgroundColor: ROSE,
-            color: INK,
+            backgroundColor: fill,
+            color: ink,
             fontWeight: 600,
             fontSize: 20,
           }}
@@ -480,6 +489,140 @@ export async function renderOgCard({
             <span>{stamp}</span>
             <span style={{ color: ROSE_TEXT }}>bullahlabs.com</span>
           </div>
+        </div>
+      </div>
+    ),
+    { ...OG_SIZE, fonts },
+  );
+}
+
+/* ------------------------------------------------------------------------- */
+/* Conscious AI share card: Midnight Navy, from the Conscious AI theme in     */
+/* src/styles/colors.ts. The logo is the kit's file, unchanged; its lettering */
+/* is Soft White, so it sits on navy as designed.                             */
+/* ------------------------------------------------------------------------- */
+const CAI_NAVY = hex('ink', 'conscious');
+const CAI_WHITE = hex('background', 'conscious');
+const CAI_AMBER = hex('brand', 'conscious');
+
+let consciousLogoPromise: Promise<string> | null = null;
+
+function loadConsciousLogo() {
+  consciousLogoPromise ??= readFile(
+    join(process.cwd(), 'public/brand/conscious-ai/logo.svg'),
+    'utf8',
+  ).then(
+    (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`,
+  );
+  return consciousLogoPromise;
+}
+
+export async function renderConsciousOgCard({
+  kicker,
+  title,
+  accent,
+  body,
+  aside,
+}: OgCardProps) {
+  const [fonts, logo] = await Promise.all([loadFonts(), loadConsciousLogo()]);
+  const hasAside = Boolean(aside);
+  const size = headlineSize(title, hasAside);
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          padding: '40px 56px 32px',
+          borderLeft: `20px solid ${CAI_AMBER}`,
+          backgroundColor: CAI_NAVY,
+        }}
+      >
+        {/* Masthead: the logo is 1829 x 437 (4.19:1). */}
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain img only */}
+          <img
+            alt='Conscious AI by Bullah Labs'
+            src={logo}
+            width={293}
+            height={70}
+          />
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 48,
+            flexGrow: 1,
+            paddingTop: 22,
+            paddingBottom: 22,
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 18,
+              width: hasAside ? 650 : 1040,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: 'IBM Plex Mono',
+                fontWeight: 600,
+                fontSize: 20,
+                color: CAI_AMBER,
+              }}
+            >
+              [ {kicker} ]
+            </span>
+            <Headline
+              title={title}
+              accent={accent}
+              size={size}
+              color={CAI_WHITE}
+              accentColor={CAI_AMBER}
+            />
+            {body ? (
+              <span
+                style={{
+                  fontFamily: 'IBM Plex Sans',
+                  fontWeight: 400,
+                  fontSize: hasAside ? 20 : 23,
+                  lineHeight: 1.35,
+                  color: CAI_WHITE,
+                  opacity: 0.75,
+                  maxWidth: hasAside ? 600 : 860,
+                }}
+              >
+                {body}
+              </span>
+            ) : null}
+          </div>
+          {aside?.kind === 'receipt' ? <Receipt theme='conscious' /> : null}
+          {aside?.kind === 'cover' ? <Cover {...aside} /> : null}
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            paddingTop: 16,
+            borderTop: `2px solid ${CAI_WHITE}`,
+            fontFamily: 'IBM Plex Mono',
+            fontWeight: 500,
+            fontSize: 18,
+            color: CAI_AMBER,
+          }}
+        >
+          <span>bullahlabs.com/conscious-ai</span>
         </div>
       </div>
     ),

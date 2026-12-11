@@ -2,7 +2,7 @@ import type { Config } from 'tailwindcss';
 import plugin from 'tailwindcss/plugin';
 import animate from 'tailwindcss-animate';
 
-import { cssVariables } from './src/styles/colors';
+import { CONSCIOUS_THEME_SELECTOR, cssVariables } from './src/styles/colors';
 
 /** A colour utility backed by a token from src/styles/colors.ts. */
 const token = (name: string) => `hsl(var(--${name}) / <alpha-value>)`;
@@ -69,6 +69,12 @@ export default {
         },
         // Neutrals come from the tokens too, so even `text-white` and
         // `border-black/20` are defined in one place.
+        // Primary buttons. Same as brand on the Bullah Labs site; Golden
+        // Amber on the Conscious AI page, where brand is the rose.
+        action: {
+          DEFAULT: token('action'),
+          foreground: token('action-foreground'),
+        },
         band: {
           sky: token('band-sky'),
           peach: token('band-peach'),
@@ -176,6 +182,9 @@ export default {
     // Every colour token from src/styles/colors.ts as a CSS variable.
     plugin(({ addBase }) => {
       addBase({ ':root': cssVariables() });
+      // The Conscious AI page renders a [data-brand='conscious'] marker; while
+      // it is on screen the whole document takes the Conscious AI values.
+      addBase({ [CONSCIOUS_THEME_SELECTOR]: cssVariables('conscious') });
     }),
   ],
 } satisfies Config;

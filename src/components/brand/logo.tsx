@@ -22,6 +22,19 @@ import { paths } from '@/constants/paths';
  * extensions cannot rewrite it; the alt text carries it for assistive tech.
  */
 const LOGO = { src: '/brand/logo.svg', width: 1757, height: 753 } as const;
+
+/**
+ * Conscious AI Primary Logo, copied unchanged from the Conscious AI brand
+ * kit ("Logo files without spacing/Conscious AI_01.svg"). Its lettering is
+ * Soft White, so it is drawn for Midnight Navy: only place it on a dark
+ * surface. The kit has no light-background or icon-only file.
+ */
+const CONSCIOUS_LOGO = {
+  src: '/brand/conscious-ai/logo.svg',
+  width: 1829,
+  height: 437,
+  alt: 'Conscious AI by Bullah Labs',
+} as const;
 const MARK = { src: '/brand/logo-mark.svg', width: 962, height: 753 } as const;
 
 interface LogoMarkProps {
@@ -54,6 +67,8 @@ interface LogoProps {
   compact?: boolean;
   /** Wraps in a link to the homepage unless false. */
   linked?: boolean;
+  /** Which brand's logo to show. 'conscious' needs a dark surface. */
+  brand?: 'bullah' | 'conscious';
 }
 
 export function Logo({
@@ -61,19 +76,26 @@ export function Logo({
   compact,
   linked = true,
   priority,
+  brand = 'bullah',
 }: LogoProps) {
-  const art = compact ? MARK : LOGO;
+  const conscious = brand === 'conscious';
+  const art = conscious ? CONSCIOUS_LOGO : compact ? MARK : LOGO;
   const content = (
     <span className={cn('group/logo inline-flex items-center', className)}>
       <Image
         src={art.src}
         width={art.width}
         height={art.height}
-        alt={siteConfig.name}
+        alt={conscious ? CONSCIOUS_LOGO.alt : siteConfig.name}
         priority={priority}
         unoptimized
         draggable={false}
-        className='h-11 w-auto shrink-0 select-none transition-transform duration-500 ease-out-expo group-hover/logo:-translate-y-0.5 sm:h-[3.25rem]'
+        className={cn(
+          'w-auto shrink-0 select-none transition-transform duration-500 ease-out-expo group-hover/logo:-translate-y-0.5',
+          // The Conscious AI lockup is wide (4.2:1), so it runs shorter to
+          // keep the header row from crowding.
+          conscious ? 'h-8 sm:h-10' : 'h-11 sm:h-[3.25rem]',
+        )}
       />
     </span>
   );
