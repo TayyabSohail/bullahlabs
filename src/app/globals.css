@@ -10,9 +10,9 @@
 /* --brand, --band-hero, ...). This file only ever uses those variables,     */
 /* never a literal colour.                                                   */
 /*                                                                           */
-/* Dusty Rose is too light for small text on blush (2.4:1), so it is used    */
-/* for fills, rings and decoration; small accent text uses --brand-text, a   */
-/* deeper rose of the same hue (5.9:1 on the page).                          */
+/* Burgundy reads as text on the Off-White page (6.5:1). On a Burgundy fill */
+/* use --brand-foreground (Off-White); on plum panels use --brand-2, a light */
+/* Burgundy tint (7.4:1).                                                    */
 /* ------------------------------------------------------------------------- */
 @layer base {
   :root {
@@ -79,10 +79,8 @@
     font-variation-settings: 'opsz' 48;
   }
 
-  /* Highlighted word inside a headline: rose italic, as in the brand
-     mockup. Exact Dusty Rose is too faint at 2:1 on the hero sheet, so
-     headlines use brand-strong, one step deeper (3:1+, readable as large
-     text) and still unmistakably the brand rose. */
+  /* Highlighted word inside a headline: italic in the brand accent, as in
+     the brand mockup (Burgundy on the Bullah Labs site). */
   .bl-accent,
   .bl-gradient-text {
     @apply text-brand-strong;
@@ -249,7 +247,7 @@
   }
 
   /* Site-wide action hierarchy, ported from the portfolio. The secondary
-     fills upward with ink on hover; the primary is solid Dusty Rose that drains
+     fills upward with ink on hover; the primary is solid Burgundy that drains
      downward, then refills when the pointer leaves. */
   .bl-btn {
     @apply font-sans text-xs font-semibold tracking-[0.025em];
@@ -277,7 +275,7 @@
   }
   /* The primary drains downward on hover (the fill retreats to the bottom
      edge); the ink button drains the other way, upward to its top edge. */
-  /* The action colour (Dusty Rose on the Bullah Labs site, Golden Amber on
+  /* The action colour (Burgundy on the Bullah Labs site, Golden Amber on
      the Conscious AI page) with ink text. On hover the fill drains away to
      reveal ink with light text; the border stays, so the button reads on
      both light pages and dark panels. */
@@ -645,7 +643,7 @@
     z-index: 1;
   }
 
-  /* Dark plate behind a device mockup, lit by a Dusty Rose glow. */
+  /* Dark plate behind a device mockup, lit by a glow in the brand accent. */
   .bl-plate {
     position: relative;
     overflow: hidden;
@@ -1551,7 +1549,7 @@ main > section.bl-band-stone.bl-band-sky {
   background-color: hsl(var(--band-sky));
 }
 
-/* Hero paper: an irregular wash of plum, rose and blush paper. The soft,
+/* Hero paper: an irregular wash of plum, Burgundy and off-white paper. The soft,
    slightly off-centre shapes are deliberately quieter and more human than
    a technical grid, while still giving every opening a shared identity. */
 .bl-hero {

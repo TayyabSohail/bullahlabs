@@ -1,10 +1,10 @@
 /**
  * THE ONE PLACE WHERE EVERY COLOUR IS DEFINED.
  *
- * Bullah Labs brand guideline:
- *   Deep Plum   #2A1D31  -> ink, text, borders, dark panels
- *   Soft Blush  #F9F1F2  -> page background
- *   Dusty Rose  #D4879A  -> brand accent
+ * Bullah Labs brand guideline (revised):
+ *   Deep Plum  #2B1725  -> ink, text, borders, dark panels
+ *   Off-White  #FAFAF9  -> page background
+ *   Burgundy   #84485F  -> brand accent: buttons, accent words, links
  *
  * Values are HSL triplets ("H S% L%"), the format shadcn/Tailwind use.
  *
@@ -24,48 +24,51 @@
  */
 export const colors = {
   /* ---- Page and text ------------------------------------------------- */
-  background: '353 40% 96%', // Soft Blush
-  foreground: '279 26% 15.3%', // Deep Plum
-  card: '350 60% 99%',
-  'card-foreground': '279 26% 15.3%',
-  popover: '350 60% 99%',
-  'popover-foreground': '279 26% 15.3%',
-  primary: '279 26% 15.3%',
-  'primary-foreground': '353 40% 96%',
-  secondary: '345 35% 92%',
-  'secondary-foreground': '279 24% 18%',
-  muted: '345 30% 92%',
-  'muted-foreground': '280 10% 38%',
-  accent: '345 35% 91%',
-  'accent-foreground': '279 26% 15.3%',
+  background: '60 9% 97.8%', // Off-White
+  foreground: '318 30% 12.9%', // Deep Plum
+  card: '0 0% 100%',
+  'card-foreground': '318 30% 12.9%',
+  popover: '0 0% 100%',
+  'popover-foreground': '318 30% 12.9%',
+  primary: '318 30% 12.9%',
+  'primary-foreground': '60 9% 97.8%',
+  secondary: '337 12% 93%',
+  'secondary-foreground': '318 26% 16%',
+  muted: '337 10% 93%',
+  'muted-foreground': '318 8% 36%', // 6.8:1 on the page
+  accent: '337 12% 92%',
+  'accent-foreground': '318 30% 12.9%',
   destructive: '0 84.2% 60.2%',
   'destructive-foreground': '0 0% 98%',
-  border: '279 26% 15.3%',
-  input: '280 8% 58%',
-  ring: '345 47% 68%',
+  border: '318 30% 12.9%',
+  input: '318 6% 58%',
+  ring: '337 29% 40%',
 
-  /* ---- Dusty Rose and its steps -------------------------------------- */
-  brand: '345 47% 68%', // Dusty Rose: fills, rings, decoration
-  'brand-2': '345 62% 80%', // lighter rose, for accents on plum
-  'brand-strong': '345 42% 56%', // headline accent words (large text)
-  'brand-foreground': '279 26% 15.3%', // text on a rose fill
-  'brand-text': '343 40% 42%', // small accent text on light surfaces
-  'brand-soft': '345 55% 92%', // pale rose panels
-  warm: '350 50% 60%', // secondary accent, kept inside the palette
-  action: '345 47% 68%', // primary buttons: the same Dusty Rose here
-  'action-foreground': '279 26% 15.3%',
+  /* ---- Burgundy and its steps ---------------------------------------- */
+  // Burgundy reads as text on the light page (6.5:1), so the same colour
+  // serves fills, accent words and small accent text. On a Burgundy fill,
+  // text is Off-White (6.5:1); plum on Burgundy is too dark (2.5:1).
+  brand: '337 29% 40%', // Burgundy: fills, rings, decoration
+  'brand-2': '337 35% 72%', // light Burgundy tint, for accents on plum (7.4:1)
+  'brand-strong': '337 29% 40%', // headline accent words
+  'brand-foreground': '60 9% 97.8%', // Off-White text on a Burgundy fill
+  'brand-text': '337 29% 40%', // small accent text on light surfaces
+  'brand-soft': '337 22% 92%', // pale Burgundy panels
+  warm: '337 35% 55%', // secondary accent, kept inside the palette
+  action: '337 29% 40%', // primary buttons: Burgundy
+  'action-foreground': '60 9% 97.8%',
 
   /* ---- Deep Plum and surfaces ---------------------------------------- */
-  ink: '279 26% 15.3%', // Deep Plum
-  'ink-2': '279 22% 21%',
-  surface: '350 60% 99%', // cards
-  'surface-2': '345 35% 92%',
-  line: '279 26% 15.3%',
+  ink: '318 30% 12.9%', // Deep Plum
+  'ink-2': '318 22% 19%',
+  surface: '0 0% 100%', // cards: white on the Off-White page
+  'surface-2': '337 12% 94%',
+  line: '318 30% 12.9%',
 
   /* ---- Section bands (legacy names kept so no call site changes) ----- */
-  'band-sky': '353 40% 96%', // the Soft Blush page
-  'band-peach': '345 45% 93%', // a slightly deeper blush
-  'band-hero': '345 55% 90%', // the hero sheet on every page
+  'band-sky': '60 9% 97.8%', // the Off-White page
+  'band-peach': '337 12% 95%', // a faint Burgundy-tinted step
+  'band-hero': '337 18% 92%', // the hero sheet on every page
 
   /* ---- Neutrals ------------------------------------------------------ */
   white: '0 0% 100%',
@@ -92,64 +95,60 @@ export const colors = {
 export type ColorToken = keyof typeof colors;
 
 /**
- * CONSCIOUS AI THEME (Conscious AI brand guideline), used only on the
+ * CONSCIOUS AI THEME (revised Conscious AI brand guideline), used only on the
  * Conscious AI page (/conscious-ai). Same token names, different values, so
  * every component restyles itself without changes:
  *
  *   Midnight Navy  #0D1828  -> ink, text, borders, dark panels
- *   Soft White     #F7F2F8  -> page background
- * One job per colour keeps the page coherent:
- *   Navy + Soft White  -> structure: dark panels and neutral light bands
- *                         (no pink or lavender tints on the light bands).
- *   Golden Amber       -> action: the buttons (`action`). Never text on
- *                         the light page (1.6:1).
- *   Dusty Rose #C47D96 -> emphasis: the italic accent words in headlines,
- *                         on light (`brand-strong`) and on navy (`brand-2`),
- *                         plus small details such as card shadows and
- *                         markers (`brand`). Small text uses the deeper
- *                         `brand-text` rose (6.8:1).
+ *   Soft Ivory     #FAFAF9  -> page background
+ *   Dusty Mauve    #99526F  -> emphasis: accent words, small accent text and
+ *                              details (5.3:1 on the page). On navy use the
+ *                              light Mauve tint `brand-2` (7.9:1).
+ *   Golden Amber   #FFB548  -> action: the buttons (`action`), navy text on
+ *                              amber (10:1). Never text on the light page.
  *
+ * Navy + Soft Ivory carry the structure; the light bands stay neutral.
  * Tokens not listed here (destructive, neutrals, device frames, Reddit and
  * Discord) keep their shared values.
  */
 export const consciousColors: Partial<Record<ColorToken, string>> = {
-  background: '290 30% 96%', // Soft White
+  background: '60 9% 97.8%', // Soft Ivory
   foreground: '216 51% 10.4%', // Midnight Navy
-  card: '290 40% 99%',
+  card: '0 0% 100%',
   'card-foreground': '216 51% 10.4%',
-  popover: '290 40% 99%',
+  popover: '0 0% 100%',
   'popover-foreground': '216 51% 10.4%',
   primary: '216 51% 10.4%',
-  'primary-foreground': '290 30% 96%',
-  secondary: '280 14% 92%',
+  'primary-foreground': '60 9% 97.8%',
+  secondary: '336 10% 93%',
   'secondary-foreground': '216 45% 14%',
-  muted: '280 12% 92%',
+  muted: '336 8% 93%',
   'muted-foreground': '216 15% 38%',
-  accent: '280 14% 91%',
+  accent: '336 10% 92%',
   'accent-foreground': '216 51% 10.4%',
   border: '216 51% 10.4%',
   input: '216 10% 58%',
-  ring: '339 38% 50%', // rose: amber is too faint as a focus ring on white
+  ring: '336 30% 46%', // Mauve: amber is too faint as a focus ring on ivory
 
-  brand: '339 38% 63%', // Dusty Rose #C47D96: decoration, markers, borders
-  'brand-2': '339 45% 72%', // rose emphasis words on navy (7.6:1)
-  'brand-strong': '339 42% 50%', // rose headline accent words (4.5:1)
-  'brand-foreground': '216 51% 10.4%', // navy text on a rose fill (5.7:1)
-  'brand-text': '339 40% 38%', // small accent text on light (6.8:1)
-  'brand-soft': '280 14% 92%', // neutral off-white panels, no tint
+  brand: '336 30% 46%', // Dusty Mauve #99526F: details, markers, borders
+  'brand-2': '336 35% 72%', // light Mauve tint, emphasis words on navy (7.9:1)
+  'brand-strong': '336 30% 46%', // Mauve headline accent words (5.3:1)
+  'brand-foreground': '60 9% 97.8%', // ivory text on a Mauve fill (5.3:1)
+  'brand-text': '336 30% 46%', // small accent text on light (5.3:1)
+  'brand-soft': '336 10% 93%', // near-neutral pale panels
   warm: '30 90% 55%', // deeper amber
   action: '36 100% 64%', // Golden Amber: primary buttons only
   'action-foreground': '216 51% 10.4%', // navy text on amber (10:1)
 
   ink: '216 51% 10.4%', // Midnight Navy
   'ink-2': '216 40% 16%',
-  surface: '290 40% 99%',
-  'surface-2': '280 14% 92%',
+  surface: '0 0% 100%', // cards: white on the ivory page
+  'surface-2': '336 10% 93%',
   line: '216 51% 10.4%',
 
-  'band-sky': '290 30% 96%', // the Soft White page
-  'band-peach': '280 12% 93%', // a slightly deeper Soft White
-  'band-hero': '280 14% 91%', // the hero sheet
+  'band-sky': '60 9% 97.8%', // the Soft Ivory page
+  'band-peach': '336 8% 95%', // a slightly deeper ivory
+  'band-hero': '336 12% 92%', // the hero sheet
 };
 
 export type ThemeName = 'bullah' | 'conscious';

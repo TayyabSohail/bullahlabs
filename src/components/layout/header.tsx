@@ -40,9 +40,9 @@ export function Header({ dict }: HeaderProps) {
     setScrolled(latest > 12);
   });
 
-  // The Conscious AI page has its own brand: a Midnight Navy bar carrying
-  // the Conscious AI logo, which is drawn light-on-dark. Its sub-pages keep
-  // the Bullah Labs bar.
+  // The Conscious AI page has its own brand: a solid Soft Ivory bar carrying
+  // the Conscious AI logo, whose lettering is Midnight Navy (light surfaces
+  // only), above the page's navy hero. Its sub-pages keep the Bullah Labs bar.
   const conscious = pathname === paths.program;
 
   // Home only matches exactly, so it doesn't light up on every route.
@@ -58,7 +58,10 @@ export function Header({ dict }: HeaderProps) {
         // so while the menu is open it has to sit above the cookie banner
         // (z-60) or the banner covers the menu's CTAs.
         conscious
-          ? cn('border-white/10 bg-ink', mobileMenuOpen ? 'z-[70]' : 'z-50')
+          ? cn(
+              'border-ink/10 bg-background',
+              mobileMenuOpen ? 'z-[70]' : 'z-50',
+            )
           : mobileMenuOpen
             ? 'z-[70] border-line bg-[hsl(var(--band-peach))]'
             : // The teams page opens on an ink band, where the ink mark and
@@ -94,16 +97,8 @@ export function Header({ dict }: HeaderProps) {
                 className={cn(
                   'group relative inline-flex items-center whitespace-nowrap font-mono text-xs tracking-[0.02em] transition-colors duration-200',
                   active
-                    ? cn(
-                        'font-semibold',
-                        conscious ? 'text-white' : 'text-foreground',
-                      )
-                    : cn(
-                        'font-medium',
-                        conscious
-                          ? 'text-white/70 hover:text-white'
-                          : 'text-muted-foreground hover:text-foreground',
-                      ),
+                    ? 'font-semibold text-foreground'
+                    : 'font-medium text-muted-foreground hover:text-foreground',
                 )}
               >
                 {item.label}
@@ -132,29 +127,18 @@ export function Header({ dict }: HeaderProps) {
             <LetsTalkButton
               className={cn(
                 'bl-btn inline-flex h-10 items-center px-4 sm:px-5',
-                // Golden Amber on the navy bar, as in the Conscious AI mockup.
+                // Golden Amber, the Conscious AI action colour.
                 conscious ? 'bl-btn-primary' : 'bl-btn-ink',
               )}
             >
               {dict.nav.cta}
             </LetsTalkButton>
           )}
-          <span
-            aria-hidden
-            className={cn(
-              'hidden h-6 w-px xl:block',
-              conscious ? 'bg-white/20' : 'bg-ink/15',
-            )}
-          />
+          <span aria-hidden className='hidden h-6 w-px bg-ink/15 xl:block' />
           <LocaleSwitcher
             current={dict.locale}
             label={dict.nav.language}
-            className={cn(
-              'hidden sm:inline-flex',
-              // Light-on-navy on the Conscious AI bar.
-              conscious &&
-                'border-white/25 bg-white/10 hover:border-white/50 data-[state=open]:border-white/60 data-[state=open]:bg-white/20 [&>svg]:text-white/70',
-            )}
+            className='hidden sm:inline-flex'
           />
           <MobileMenu dict={dict} onOpenChange={setMobileMenuOpen} />
         </div>

@@ -3,13 +3,13 @@
  * public/brand/logo-mark.svg (the charkha, from the Bullah Labs brand kit,
  * "Logo files without spacing/Bullah Labs_01.svg"):
  *
- *   public/brand/logo-mark.png        512, iconmark on a Soft Blush plate
- *   public/brand/logo-mark-ring.png   512, same with a Dusty Rose ring (favicon frame B)
+ *   public/brand/logo-mark.png        512, iconmark on an Off-White plate
+ *   public/brand/logo-mark-ring.png   512, same with a Burgundy ring (favicon frame B)
  *   public/icon.png (512), public/icon-192.png, public/icon-64.png, public/icon-64-ring.png
  *   public/apple-icon.png (180)
  *
  * The iconmark's light details (outer petals, ring, centre) are knocked out
- * of the artwork, so they take the plate colour. Soft Blush matches the
+ * of the artwork, so they take the plate colour. Off-White matches the
  * guideline's light treatment.
  *
  * Colours come from src/styles/colors.ts, loaded with Node's type stripping.
@@ -27,9 +27,9 @@ import { hex } from '../src/styles/colors.ts';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = join(root, 'public/brand/logo-mark.svg');
 
-/** Dusty Rose. */
+/** Burgundy. */
 const RING = hex('brand');
-/** Soft Blush. */
+/** Off-White. */
 const PLATE = hex('background');
 
 const source = await readFile(SOURCE, 'utf8');
@@ -38,7 +38,7 @@ const body = source.match(/<svg[^>]*>([\s\S]*)<\/svg>/)?.[1];
 if (!viewBox || !body) throw new Error(`Could not read ${SOURCE}`);
 const [, , vbW, vbH] = viewBox.split(/\s+/).map(Number);
 
-/** The iconmark centred on a blush plate, inset so it clears icon masks. */
+/** The iconmark centred on an Off-White plate, inset so it clears icon masks. */
 function plate(size, { ring = false } = {}) {
   const inset = size * 0.1;
   const inner = size - inset * 2;

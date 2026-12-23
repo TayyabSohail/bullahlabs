@@ -497,13 +497,15 @@ export async function renderOgCard({
 }
 
 /* ------------------------------------------------------------------------- */
-/* Conscious AI share card: Midnight Navy, from the Conscious AI theme in     */
+/* Conscious AI share card: Soft Ivory, from the Conscious AI theme in       */
 /* src/styles/colors.ts. The logo is the kit's file, unchanged; its lettering */
-/* is Soft White, so it sits on navy as designed.                             */
+/* is Midnight Navy, so it sits on the light card as designed.                */
 /* ------------------------------------------------------------------------- */
 const CAI_NAVY = hex('ink', 'conscious');
 const CAI_WHITE = hex('background', 'conscious');
-const CAI_AMBER = hex('brand', 'conscious');
+const CAI_AMBER = hex('action', 'conscious');
+const CAI_MAUVE = hex('brand', 'conscious');
+const CAI_MUTED = hex('muted-foreground', 'conscious');
 
 let consciousLogoPromise: Promise<string> | null = null;
 
@@ -539,7 +541,7 @@ export async function renderConsciousOgCard({
           justifyContent: 'space-between',
           padding: '40px 56px 32px',
           borderLeft: `20px solid ${CAI_AMBER}`,
-          backgroundColor: CAI_NAVY,
+          backgroundColor: CAI_WHITE,
         }}
       >
         {/* Masthead: the logo is 1829 x 437 (4.19:1). */}
@@ -577,7 +579,7 @@ export async function renderConsciousOgCard({
                 fontFamily: 'IBM Plex Mono',
                 fontWeight: 600,
                 fontSize: 20,
-                color: CAI_AMBER,
+                color: CAI_MAUVE,
               }}
             >
               [ {kicker} ]
@@ -586,8 +588,8 @@ export async function renderConsciousOgCard({
               title={title}
               accent={accent}
               size={size}
-              color={CAI_WHITE}
-              accentColor={CAI_AMBER}
+              color={CAI_NAVY}
+              accentColor={CAI_MAUVE}
             />
             {body ? (
               <span
@@ -596,8 +598,7 @@ export async function renderConsciousOgCard({
                   fontWeight: 400,
                   fontSize: hasAside ? 20 : 23,
                   lineHeight: 1.35,
-                  color: CAI_WHITE,
-                  opacity: 0.75,
+                  color: CAI_MUTED,
                   maxWidth: hasAside ? 600 : 860,
                 }}
               >
@@ -615,11 +616,11 @@ export async function renderConsciousOgCard({
             justifyContent: 'flex-end',
             alignItems: 'center',
             paddingTop: 16,
-            borderTop: `2px solid ${CAI_WHITE}`,
+            borderTop: `2px solid ${CAI_NAVY}`,
             fontFamily: 'IBM Plex Mono',
             fontWeight: 500,
             fontSize: 18,
-            color: CAI_AMBER,
+            color: CAI_MAUVE,
           }}
         >
           <span>bullahlabs.com/conscious-ai</span>

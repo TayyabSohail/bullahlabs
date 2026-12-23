@@ -18,10 +18,10 @@ const NAMESPACE = 'bullahlabs-book';
 /** The modal is shared, so every button on the page shares one listener. */
 let bookingListenerAdded = false;
 
-/** Deep Plum on the light calendar, Dusty Rose on the dark one, so selected
+/** Deep Plum on the light calendar, a light Burgundy tint on the dark one, so selected
  *  dates and buttons always read clearly. Cal.com needs hex values. */
 const BRAND_LIGHT = hex('ink');
-const BRAND_DARK = hex('brand');
+const BRAND_DARK = hex('brand-2');
 
 interface BookCallButtonProps {
   /** Bare Cal.com handle, "username" or "username/event". */

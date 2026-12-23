@@ -7,8 +7,14 @@ import { cn } from '@/lib/utils';
 
 import type { Dictionary } from '@/i18n/dictionaries/en';
 
-/** Card fills on the plum panel: rose, pale blush, light rose, pale rose. */
-const STAT_FILLS = ['bg-brand', 'bg-band-peach', 'bg-brand-2', 'bg-brand-soft'];
+/** Card fills on the plum panel. All light, so the plum text reads on each
+ *  (a full Burgundy fill would be too dark for it). */
+const STAT_FILLS = [
+  'bg-brand-2',
+  'bg-band-peach',
+  'bg-brand-soft',
+  'bg-surface',
+];
 
 interface ProblemProps {
   dict: Dictionary;
@@ -82,7 +88,7 @@ export function Problem({ dict }: ProblemProps) {
                 key={stat.value}
                 className={cn(
                   'flex min-h-[10.5rem] flex-col rounded-2xl p-4 text-ink sm:min-h-48 sm:p-6',
-                  // Alternate a rose fill with a pale blush one, so every
+                  // Alternate tinted and pale fills, so every
                   // card stands out from the plum panel behind it.
                   STAT_FILLS[index % STAT_FILLS.length],
                 )}

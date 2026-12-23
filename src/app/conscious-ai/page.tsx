@@ -21,8 +21,10 @@ import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
 import { paths } from '@/constants/paths';
 import { getDictionary } from '@/i18n/server';
 
-/** The page opens on the Midnight Navy bar and hero. */
-export const viewport: Viewport = { themeColor: hex('ink', 'conscious') };
+/** The page opens on the Soft Ivory header bar. */
+export const viewport: Viewport = {
+  themeColor: hex('background', 'conscious'),
+};
 
 export const metadata: Metadata = {
   title: 'Conscious AI - Use AI on your terms.',

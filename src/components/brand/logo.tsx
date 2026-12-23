@@ -7,16 +7,16 @@ import { siteConfig } from '@/config/site';
 import { paths } from '@/constants/paths';
 
 /**
- * Brand artwork from the Bullah Labs brand kit ("Logo files without
- * spacing/Bullah Labs_01.svg"), split into two files:
- *
- *   /brand/logo.svg       Primary Logo: charkha iconmark + "Bullah / Labs"
- *   /brand/logo-mark.svg  Iconmark only
- *
- * Both are the light treatment from the guideline (Deep Plum + Dusty Rose on
- * a light background). The charkha's light details are knocked out of the
- * artwork, so always place the logo on a light surface (Soft Blush or
+ * Bullah Labs Primary Logo, copied unchanged from the revised brand kit
+ * ("Logo files without spacing/Bullah Labs_01.svg"): Deep Plum + Burgundy,
+ * the light treatment. The charkha's light details are knocked out of the
+ * artwork, so always place the logo on a light surface (Off-White or
  * white), never on Deep Plum: there the details would disappear.
+ *
+ * /brand/logo-mark.svg (iconmark only) is not a kit file: it is the charkha
+ * taken unchanged from logo.svg (shapes and colours as delivered), made with
+ * the user's approval because the kit has no icon-only file. It only feeds
+ * the favicon script.
  *
  * The name is drawn as paths, so translators and browser translate
  * extensions cannot rewrite it; the alt text carries it for assistive tech.
@@ -24,10 +24,11 @@ import { paths } from '@/constants/paths';
 const LOGO = { src: '/brand/logo.svg', width: 1757, height: 753 } as const;
 
 /**
- * Conscious AI Primary Logo, copied unchanged from the Conscious AI brand
- * kit ("Logo files without spacing/Conscious AI_01.svg"). Its lettering is
- * Soft White, so it is drawn for Midnight Navy: only place it on a dark
- * surface. The kit has no light-background or icon-only file.
+ * Conscious AI Primary Logo, copied unchanged from the revised Conscious AI
+ * kit ("Conscious AI Design Kit/Conscious AI_01.svg"). Its lettering is
+ * Midnight Navy, so it is drawn for light surfaces: only place it on Soft
+ * Ivory or white, never on navy. The kit has no dark-background or
+ * icon-only file.
  */
 const CONSCIOUS_LOGO = {
   src: '/brand/conscious-ai/logo.svg',
@@ -67,7 +68,7 @@ interface LogoProps {
   compact?: boolean;
   /** Wraps in a link to the homepage unless false. */
   linked?: boolean;
-  /** Which brand's logo to show. 'conscious' needs a dark surface. */
+  /** Which brand's logo to show. Both need a light surface. */
   brand?: 'bullah' | 'conscious';
 }
 
