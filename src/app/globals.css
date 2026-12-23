@@ -1529,10 +1529,10 @@ body::after {
   background-color: hsl(var(--band-peach));
 }
 
-/* A light brand-tinted paper band for the FAQ: enough separation from the
-   surrounding sky and peach sections, without breaking the light theme. */
+/* The FAQ band: on the page colour like every other section (the lightest
+   brand colour); the rules above and below separate it. */
 .bl-band-mint {
-  background-color: hsl(var(--brand-soft));
+  background-color: hsl(var(--band-sky));
 }
 
 main > section.bl-band-stone:nth-of-type(odd) {
@@ -1571,7 +1571,6 @@ main > section.bl-band-stone.bl-band-sky {
     linear-gradient(
       118deg,
       hsl(var(--band-hero)) 0%,
-      hsl(var(--brand-soft) / 0.74) 52%,
       hsl(var(--band-sky)) 100%
     );
 }

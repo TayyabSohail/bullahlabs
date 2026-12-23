@@ -99,7 +99,7 @@ export function ConsciousAiNumbers({
       id='numbers'
       data-section='numbers'
       className={cn(
-        'bl-section bl-rule bg-[hsl(var(--brand-soft))]',
+        'bl-section bl-rule bg-background',
         className,
       )}
     >

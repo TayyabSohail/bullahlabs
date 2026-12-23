@@ -30,7 +30,7 @@ const AUTO_MS = 5000;
  */
 export function ProjectsTeaser({
   dict,
-  className = 'bg-surface',
+  className = 'bg-background',
 }: ProjectsTeaserProps) {
   const t = dict.work.teaser;
   const showcase = getShowcaseProjectsLocalised(dict.locale);
@@ -57,7 +57,7 @@ export function ProjectsTeaser({
   return (
     <section
       id='projects'
-      className={cn('bl-section bl-rule bg-surface', className)}
+      className={cn('bl-section bl-rule bg-background', className)}
     >
       <div className='bl-container'>
         <div className='relative overflow-hidden py-2 sm:py-4'>

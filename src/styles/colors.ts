@@ -67,8 +67,10 @@ export const colors = {
 
   /* ---- Section bands (legacy names kept so no call site changes) ----- */
   'band-sky': '60 9% 97.8%', // the Off-White page
-  'band-peach': '337 12% 95%', // a faint Burgundy-tinted step
-  'band-hero': '337 18% 92%', // the hero sheet on every page
+  // Every section sits on the lightest brand colour, Off-White #FAFAF9;
+  // sections are separated by rules, not tints.
+  'band-peach': '60 9% 97.8%',
+  'band-hero': '60 9% 97.8%', // the hero sheet on every page
 
   /* ---- Neutrals ------------------------------------------------------ */
   white: '0 0% 100%',
@@ -147,8 +149,9 @@ export const consciousColors: Partial<Record<ColorToken, string>> = {
   line: '216 51% 10.4%',
 
   'band-sky': '60 9% 97.8%', // the Soft Ivory page
-  'band-peach': '336 8% 95%', // a slightly deeper ivory
-  'band-hero': '336 12% 92%', // the hero sheet
+  // Every section sits on the lightest brand colour, Soft Ivory #FAFAF9.
+  'band-peach': '60 9% 97.8%',
+  'band-hero': '60 9% 97.8%', // the hero sheet
 };
 
 export type ThemeName = 'bullah' | 'conscious';
