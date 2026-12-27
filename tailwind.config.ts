@@ -1,4 +1,11 @@
 import type { Config } from 'tailwindcss';
+import plugin from 'tailwindcss/plugin';
+import animate from 'tailwindcss-animate';
+
+import { CONSCIOUS_THEME_SELECTOR, cssVariables } from './src/styles/colors';
+
+/** A colour utility backed by a token from src/styles/colors.ts. */
+const token = (name: string) => `hsl(var(--${name}) / <alpha-value>)`;
 
 export default {
   content: [
@@ -59,6 +66,39 @@ export default {
         ink: {
           DEFAULT: 'hsl(var(--ink) / <alpha-value>)',
           2: 'hsl(var(--ink-2) / <alpha-value>)',
+        },
+        // Neutrals come from the tokens too, so even `text-white` and
+        // `border-black/20` are defined in one place.
+        // Primary buttons. Same as brand on the Bullah Labs site; Golden
+        // Amber on the Conscious AI page, where brand is the rose.
+        action: {
+          DEFAULT: token('action'),
+          foreground: token('action-foreground'),
+        },
+        band: {
+          sky: token('band-sky'),
+          peach: token('band-peach'),
+          hero: token('band-hero'),
+        },
+        white: token('white'),
+        black: token('black'),
+        device: { DEFAULT: token('device'), 2: token('device-2') },
+        metal: {
+          DEFAULT: token('metal'),
+          2: token('metal-2'),
+          3: token('metal-3'),
+        },
+        reddit: {
+          DEFAULT: token('reddit'),
+          strong: token('reddit-strong'),
+          soft: token('reddit-soft'),
+          tint: token('reddit-tint'),
+        },
+        discord: {
+          DEFAULT: token('discord'),
+          strong: token('discord-strong'),
+          soft: token('discord-soft'),
+          tint: token('discord-tint'),
         },
       },
       borderRadius: {
@@ -137,5 +177,14 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    animate,
+    // Every colour token from src/styles/colors.ts as a CSS variable.
+    plugin(({ addBase }) => {
+      addBase({ ':root': cssVariables() });
+      // The Conscious AI page renders a [data-brand='conscious'] marker; while
+      // it is on screen the whole document takes the Conscious AI values.
+      addBase({ [CONSCIOUS_THEME_SELECTOR]: cssVariables('conscious') });
+    }),
+  ],
 } satisfies Config;

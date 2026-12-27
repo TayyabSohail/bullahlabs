@@ -239,7 +239,7 @@ function MobileRail({
                     ? 'border-brand bg-brand text-brand-foreground'
                     : done
                       ? 'border-brand bg-brand text-brand-foreground'
-                      : 'border-white/30 bg-[#1d1a17] text-white/55',
+                      : 'border-white/30 bg-ink-2 text-white/55',
                 )}
               >
                 {done ? <Check className='h-3.5 w-3.5' /> : index + 1}
@@ -350,7 +350,7 @@ function EmailGate({
             </button>
           </form>
           {emailForm.formState.errors.email && (
-            <p className='mt-2 text-sm text-red-600'>
+            <p className='mt-2 text-sm text-destructive'>
               {emailForm.formState.errors.email.message}
             </p>
           )}
@@ -800,7 +800,7 @@ export function AiWorkSnapshot({ dict }: { dict: Dictionary }) {
                     </div>
                   </div>
                   {fieldState.error && (
-                    <p className='mt-3 text-sm font-medium text-red-600'>
+                    <p className='mt-3 text-sm font-medium text-destructive'>
                       {fieldState.error.message}
                     </p>
                   )}
@@ -1015,7 +1015,7 @@ export function AiWorkSnapshot({ dict }: { dict: Dictionary }) {
                   </>
                 )}
                 {fieldState.error && (
-                  <p className='col-span-full text-sm font-medium text-red-600'>
+                  <p className='col-span-full text-sm font-medium text-destructive'>
                     {fieldState.error.message}
                   </p>
                 )}

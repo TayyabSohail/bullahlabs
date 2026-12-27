@@ -69,7 +69,10 @@ export const ControlledPasswordInput = <TFormValues extends FieldValues>({
               {!hideInstructions && (
                 <Tooltip>
                   <TooltipTrigger type='button'>
-                    <Info className='shrink-0 text-[#9AAAC9]' size={16} />
+                    <Info
+                      className='shrink-0 text-muted-foreground'
+                      size={16}
+                    />
                   </TooltipTrigger>
                   <TooltipContent align='start' alignOffset={10}>
                     <div className='max-w-xs text-xs font-light'>

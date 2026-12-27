@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
+import { glsl } from '@/styles/colors';
+
 import { cn } from '@/lib/utils';
 
 interface ContoursProps {
@@ -16,7 +18,7 @@ void main() { gl_Position = vec4(a_position, 0.0, 1.0); }
 `;
 
 // Contour map: a slowly drifting, domain-warped noise field sliced into
-// hairline elevation lines on paper, with a faint emerald cast on the
+// hairline elevation lines on paper, with a faint rose cast on the
 // highest ground. Light tones only; it reads as a surveyor's map or a
 // machined surface, not as a pattern.
 const frag = (derivatives: boolean) => `
@@ -65,13 +67,13 @@ void main() {
   float g = abs(fract(f + 0.5) - 0.5);
   float line = 1.0 - smoothstep(0.0, width(f), g);
 
-  vec3 paper = vec3(0.963, 0.963, 0.957);
+  vec3 paper = ${glsl('background')};
   float shade = smoothstep(0.32, 0.78, n);
   vec3 col = mix(paper - 0.024, paper + 0.014, shade);
   col -= line * 0.08;
 
-  vec3 emerald = vec3(0.063, 0.725, 0.506);
-  col = mix(col, emerald, smoothstep(0.6, 0.82, n) * 0.055);
+  vec3 rose = ${glsl('brand')};
+  col = mix(col, rose, smoothstep(0.6, 0.82, n) * 0.055);
 
   float grain = (hash(gl_FragCoord.xy) - 0.5) * 0.012;
   gl_FragColor = vec4(col + grain, 1.0);
@@ -168,7 +170,7 @@ export function Contours({ className, speed = 1 }: ContoursProps) {
       ref={ref}
       aria-hidden='true'
       className={cn(
-        'pointer-events-none absolute inset-0 h-full w-full bg-gradient-to-b from-[#f4f4f1] to-[#ebebe7]',
+        'pointer-events-none absolute inset-0 h-full w-full bg-gradient-to-b from-background to-band-peach',
         className,
       )}
     />

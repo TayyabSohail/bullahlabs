@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: Bullah Labs",
+  "extensions": {
+    "colorMeta": {
+      "soft-blush": { "role": "neutral", "displayName": "Soft Blush", "canonical": "hsl(353 40% 96%)", "tonalRamp": ["#2e1a1d", "#4d2c31", "#73444b", "#9c6770", "#c69aa1", "#e3c9cd", "#f2e3e5", "#f9f1f2"] },
+      "deep-plum": { "role": "neutral", "displayName": "Deep Plum", "canonical": "hsl(279 26% 15.3%)", "tonalRamp": ["#2a1d31", "#392a41", "#51405b", "#6b5877", "#8b7a96", "#ac9fb5", "#d0c8d5", "#efebf1"] },
+      "plum-raised": { "role": "neutral", "displayName": "Plum Raised", "canonical": "hsl(279 22% 21%)" },
+      "dusty-rose": { "role": "primary", "displayName": "Dusty Rose", "canonical": "hsl(345 47% 68%)", "tonalRamp": ["#3a1520", "#5e2535", "#964059", "#be6077", "#d4879a", "#ecacbc", "#f6dfe5", "#fcf2f5"] },
+      "rose-light": { "role": "primary", "displayName": "Rose Light", "canonical": "hsl(345 62% 80%)" },
+      "rose-strong": { "role": "primary", "displayName": "Rose Strong", "canonical": "hsl(345 42% 56%)" },
+      "rose-text": { "role": "primary", "displayName": "Rose Text", "canonical": "hsl(343 40% 42%)" },
+      "rose-soft": { "role": "primary", "displayName": "Rose Soft", "canonical": "hsl(345 55% 92%)" },
+      "card-white": { "role": "neutral", "displayName": "Card White", "canonical": "hsl(350 60% 99%)" },
+      "blush-deep": { "role": "neutral", "displayName": "Blush Deep", "canonical": "hsl(345 35% 92%)" },
+      "band-peach": { "role": "neutral", "displayName": "Band Peach", "canonical": "hsl(345 45% 93%)" },
+      "band-hero": { "role": "neutral", "displayName": "Band Hero", "canonical": "hsl(345 55% 90%)" },
+      "plum-muted": { "role": "neutral", "displayName": "Plum Muted", "canonical": "hsl(280 10% 38%)" },
+      "input-line": { "role": "neutral", "displayName": "Input Line", "canonical": "hsl(280 8% 58%)" },
+      "destructive": { "role": "error", "displayName": "Destructive", "canonical": "hsl(0 84.2% 60.2%)" }
+    },
+    "typographyMeta": {
+      "display-xl": { "displayName": "Display XL", "purpose": "Hero headlines." },
+      "display-lg": { "displayName": "Display LG", "purpose": "Page headlines." },
+      "display-md": { "displayName": "Display MD", "purpose": "Section headlines." },
+      "display-sm": { "displayName": "Display SM", "purpose": "Card and sub-section headlines." },
+      "body": { "displayName": "Body", "purpose": "Running copy." },
+      "kicker": { "displayName": "Kicker", "purpose": "Bracketed section signposts." },
+      "label": { "displayName": "Label", "purpose": "Categories and captions." },
+      "button": { "displayName": "Button", "purpose": "Every button label, uppercase mono." },
+      "ledger-num": { "displayName": "Ledger Number", "purpose": "Tabular list numbers in Rose Text." }
+    },
+    "shadows": [
+      { "name": "card-rest", "value": "0 1px 2px hsl(279 26% 15.3% / 0.04), 0 1.5rem 3.5rem -2.75rem hsl(279 26% 15.3% / 0.36)", "purpose": "Every .bl-card at rest." },
+      { "name": "card-lift", "value": "0 2px 3px hsl(279 26% 15.3% / 0.05), 0 1.75rem 3.5rem -2.25rem hsl(279 26% 15.3% / 0.4)", "purpose": "Hover on linked cards only." },
+      { "name": "card-ink", "value": "0 1px 2px hsl(279 26% 15.3% / 0.24), 0 1.75rem 4rem -2.75rem hsl(279 26% 15.3% / 0.75)", "purpose": "Plum panels." },
+      { "name": "mockup", "value": "0 1px 0 hsl(279 26% 15.3% / 0.04), 0 40px 80px -30px hsl(279 26% 15.3% / 0.3)", "purpose": "Device frames." },
+      { "name": "glow", "value": "0 20px 60px -20px hsl(345 47% 68% / 0.5)", "purpose": "Rare rose emphasis." },
+      { "name": "hard-offset", "value": "4px 4px 0 0 hsl(279 26% 15.3% / 0.9)", "purpose": "Hero system map boxes and legacy .bl-glass only." }
+    ],
+    "motion": [
+      { "name": "out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Reveals and link underline (400ms)." },
+      { "name": "in-out-quart", "value": "cubic-bezier(0.76, 0, 0.24, 1)", "purpose": "Larger transitions." },
+      { "name": "button-fill", "value": "360ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Button fill drain and rise." },
+      { "name": "card-lift", "value": "240ms ease", "purpose": "Linked card hover lift." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1536px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Dusty Rose fill that drains downward to plum on hover. The main call to action.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Start learning</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; border-radius: 0; cursor: pointer; background-repeat: no-repeat; transition: background-size 360ms cubic-bezier(0.22,1,0.36,1), color 260ms ease; } .ds-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px #f9f1f2, 0 0 0 4px #d4879a; } .ds-btn:active { transform: translateY(1px); } .ds-btn-primary { border: 1px solid #d4879a; color: #2a1d31; background-color: #2a1d31; background-image: linear-gradient(#d4879a, #d4879a); background-position: bottom; background-size: 100% 100%; } .ds-btn-primary:hover { color: #f9f1f2; background-size: 100% 0%; }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Default button: a plum fill that drains upward to an outline on hover.",
+      "html": "<button class=\"ds-btn ds-btn-ink\">Let us talk</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; border-radius: 0; cursor: pointer; background-repeat: no-repeat; transition: background-size 360ms cubic-bezier(0.22,1,0.36,1), color 260ms ease; } .ds-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px #f9f1f2, 0 0 0 4px #d4879a; } .ds-btn:active { transform: translateY(1px); } .ds-btn-ink { border: 1px solid #2a1d31; color: #f9f1f2; background-color: transparent; background-image: linear-gradient(#2a1d31, #2a1d31); background-position: top; background-size: 100% 100%; } .ds-btn-ink:hover { color: #2a1d31; background-size: 100% 0%; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Plum outline that fills upward with plum on hover.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">See the work</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; border-radius: 0; cursor: pointer; background-repeat: no-repeat; transition: background-size 360ms cubic-bezier(0.22,1,0.36,1), color 260ms ease; } .ds-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px #f9f1f2, 0 0 0 4px #d4879a; } .ds-btn:active { transform: translateY(1px); } .ds-btn-secondary { border: 1px solid #2a1d31; color: #2a1d31; background-color: transparent; background-image: linear-gradient(#2a1d31, #2a1d31); background-position: bottom; background-size: 100% 0%; } .ds-btn-secondary:hover { color: #f9f1f2; background-size: 100% 100%; }"
+    },
+    {
+      "name": "Linked Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Solid card with a soft ambient shadow that lifts on hover when it navigates.",
+      "html": "<a class=\"ds-card ds-card-link\" href=\"#\"><span class=\"ds-num\">01</span><h3 class=\"ds-card-title\">Learn it yourself.</h3><p class=\"ds-card-body\">Free self-paced lessons on using AI with more care and less waste.</p></a>",
+      "css": ".ds-card { display: block; position: relative; overflow: hidden; padding: 24px; background: #fefbfb; color: #2a1d31; text-decoration: none; border: 1px solid rgba(42,29,49,0.1); border-radius: 1.25rem; box-shadow: 0 1px 2px rgba(42,29,49,0.04), 0 1.5rem 3.5rem -2.75rem rgba(42,29,49,0.36); } .ds-card-link { transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease; } .ds-card-link:hover { transform: translateY(-4px); border-color: rgba(212,135,154,0.38); box-shadow: 0 2px 3px rgba(42,29,49,0.05), 0 1.75rem 3.5rem -2.25rem rgba(42,29,49,0.4); } .ds-card-link:focus-visible { outline: 2px solid #d4879a; outline-offset: 2px; } .ds-card-link:active { transform: translateY(-2px); } .ds-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; color: #964059; font-variant-numeric: tabular-nums; } .ds-card-title { margin: 8px 0 6px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.015em; } .ds-card-body { margin: 0; font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; color: #64576b; }"
+    },
+    {
+      "name": "Ink Card",
+      "kind": "card",
+      "refersTo": "card-ink",
+      "description": "Deep Plum panel for emphasis. Never carries the logo.",
+      "html": "<div class=\"ds-card-ink\"><h3 class=\"ds-ink-title\">Train your <em>team</em>.</h3><p class=\"ds-ink-body\">A consistent, measurable way of using AI across the team.</p></div>",
+      "css": ".ds-card-ink { padding: 24px; background: #2a1d31; color: #ffffff; border: 1px solid #392a41; border-radius: 1.25rem; box-shadow: 0 1px 2px rgba(42,29,49,0.24), 0 1.75rem 4rem -2.75rem rgba(42,29,49,0.75); } .ds-ink-title { margin: 0 0 6px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 1.5rem; line-height: 1.1; } .ds-ink-title em { color: #ecacbc; font-style: italic; } .ds-ink-body { margin: 0; font-family: 'Source Sans 3', system-ui, sans-serif; line-height: 1.5; color: rgba(249,241,242,0.8); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square, blush-filled field with a rose focus ring.",
+      "html": "<input class=\"ds-input\" type=\"email\" placeholder=\"you@company.com\" />",
+      "css": ".ds-input { display: flex; height: 40px; width: 100%; box-sizing: border-box; padding: 8px 12px; background: #f9f1f2; color: #2a1d31; border: 1px solid #978b9c; border-radius: 0; font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 14px; } .ds-input::placeholder { color: #64576b; } .ds-input:hover { border-color: #2a1d31; } .ds-input:focus-visible { outline: none; box-shadow: 0 0 0 2px #f9f1f2, 0 0 0 4px #d4879a; } .ds-input:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Kicker",
+      "kind": "chip",
+      "description": "Bracketed section signpost: the ledger voice.",
+      "html": "<span class=\"ds-kicker\">Conscious AI</span>",
+      "css": ".ds-kicker { display: inline-flex; align-items: center; gap: 8px; font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.015em; color: #64576b; } .ds-kicker::before { content: '['; color: #964059; } .ds-kicker::after { content: ']'; color: #964059; }"
+    },
+    {
+      "name": "Display Headline",
+      "kind": "custom",
+      "description": "Serif display headline with one rose-italic accent word.",
+      "html": "<h2 class=\"ds-display\">Technology that solves problems. Built with <span class=\"ds-accent\">conscience</span>.</h2>",
+      "css": ".ds-display { margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; font-variation-settings: 'opsz' 48; color: #2a1d31; } .ds-accent { color: #be6077; font-style: italic; }"
+    },
+    {
+      "name": "Filter Tab",
+      "kind": "nav",
+      "description": "Mono filter tab with an underline when active.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab\" aria-pressed=\"true\">All</button><button class=\"ds-tab\" aria-pressed=\"false\">Right tool</button><button class=\"ds-tab\" aria-pressed=\"false\">Nothing twice</button></nav>",
+      "css": ".ds-tabs { display: flex; gap: 20px; border-bottom: 1px solid rgba(42,29,49,0.3); } .ds-tab { position: relative; padding: 0 0 12px; background: none; border: 0; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; color: #64576b; transition: color 200ms ease; } .ds-tab:hover, .ds-tab[aria-pressed='true'] { color: #2a1d31; } .ds-tab[aria-pressed='true']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #d4879a; } .ds-tab:focus-visible { outline: 2px solid #d4879a; outline-offset: 2px; } .ds-tab:active { color: #964059; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Considered Ledger",
+    "overview": "Bullah Labs teaches and builds with one conviction: use the least that does the job well. The visual system holds itself to the same standard. It borrows the vocabulary of a carefully kept ledger or printed form: double rules between sections, bracketed kickers, small mono figures in the margin. It is voiced in a warm, bookish serif, so it reads as accountable rather than bureaucratic. Every mark has to earn its place, just as every AI step does in the program.\n\nThe palette is warm and human: Soft Blush paper, Deep Plum ink, and Dusty Rose used sparingly as the one accent. Headlines are set in Source Serif at display optical size, and a single highlighted word in rose italic carries the emphasis. Supporting copy stays in a conversational humanist sans, so a non-technical reader never feels they have walked into an engineering tool. Mono is kept for figures, ledger numbers and button labels.\n\nThe system rejects three looks outright. The first is the generic AI-startup look: purple-blue gradients, glowing orbs, neon \"AI magic\", glassmorphism. The second is the dev-tool terminal look: all-mono, dark-mode, hacker chrome that shuts out non-technical visitors. The third is corporate e-learning: stock-photo LMS layouts, badge clutter, clip-art icons.",
+    "keyCharacteristics": [
+      "Blush paper, plum ink, rose accent; nothing outside the brand palette.",
+      "Serif display headlines with one rose-italic accent word.",
+      "Printed-form detail: double rules, `[bracketed]` kickers, mono ledger numbers.",
+      "Square controls (zero radius) against soft-cornered (20px) panels.",
+      "Soft, plum-tinted ambient shadows; buttons that fill and drain on hover."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Dusty Rose is the only accent hue. Hierarchy comes from plum and blush steps, never from a new colour; green never returns.", "section": "colors" },
+      { "name": "The Rose Legibility Rule", "body": "Exact Dusty Rose is for fills and decoration only. Small rose text uses Rose Text, headline accents use Rose Strong, and text on a rose fill is Deep Plum.", "section": "colors" },
+      { "name": "The One Italic Word Rule", "body": "A headline carries at most one rose-italic accent. Emphasis by colour and italic together, never by weight or underline.", "section": "typography" },
+      { "name": "The Mono Is For Figures Rule", "body": "Plex Mono marks numbers and controls. Running copy, kickers and captions stay in the humanist sans so the site never reads as a terminal.", "section": "typography" },
+      { "name": "The Felt Not Seen Rule", "body": "Panel shadows are diffuse, negative-spread and plum-tinted. Lift happens only on cards that navigate somewhere.", "section": "elevation" },
+      { "name": "The Square Tool, Soft Page Rule", "body": "Things you press are square; things you read sit on soft corners.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do take every colour from the tokens in `src/styles/colors.ts`, through the Tailwind utilities (`bg-ink`, `text-brand-text`, `bg-band-hero`, ...).",
+      "Do use Rose Text (#964059) for small accent text on light surfaces, and Deep Plum for text on rose fills.",
+      "Do set headlines in `.bl-display` Source Serif, with at most one `.bl-accent` rose-italic word.",
+      "Do keep controls square (zero radius) and panels at a 20px radius.",
+      "Do separate sections with the double rule or a tonal band, not with extra boxes.",
+      "Do honour `prefers-reduced-motion`: every looping animation (marquee, bell, mission flow) switches off."
+    ],
+    "donts": [
+      "Don't use chequered, grid, dotted or other patterned backgrounds on CTAs, cards, dialogs or any panel surface; keep them solid.",
+      "Don't hardcode new hex values, bring back green, or add a second accent hue.",
+      "Don't place the logo (`/brand/logo.svg`, `/brand/logo-mark.svg`) on Deep Plum; its light details are knocked out of the artwork.",
+      "Don't drift toward the generic AI-startup look: purple-blue gradients, glowing orbs, neon \"AI magic\", glassmorphism.",
+      "Don't let the site become a dev-tool terminal: all-mono, dark-mode, hacker chrome.",
+      "Don't fall into corporate e-learning: stock-photo LMS layouts, badge clutter, clip-art icons.",
+      "Don't use hard offset shadows on panels; they belong to the hero system map only."
+    ]
+  }
+}

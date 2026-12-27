@@ -31,19 +31,16 @@ export function ProjectMockup({
   const isApp = project.platform === 'app';
 
   return (
-    <div
-      className={cn('bl-plate aspect-[16/11] w-full', className)}
-      style={{ '--plate-accent': `${project.accent}66` } as React.CSSProperties}
-    >
+    <div className={cn('bl-plate aspect-[16/11] w-full', className)}>
       {isApp ? (
         <>
           <div className='absolute left-[22%] top-[6%] aspect-[390/844] h-[82%] -rotate-[4deg] opacity-90'>
-            <PhoneFrame className='h-full w-auto shadow-[0_40px_70px_-25px_rgba(0,0,0,0.85)]'>
+            <PhoneFrame className='h-full w-auto shadow-[0_40px_70px_-25px_hsl(var(--ink)/0.85)]'>
               <ProjectScreen project={project} variant='phone-alt' />
             </PhoneFrame>
           </div>
           <div className='absolute left-[47%] top-[12%] aspect-[390/844] h-[84%] rotate-[3deg]'>
-            <PhoneFrame className='h-full w-auto shadow-[0_50px_80px_-25px_rgba(0,0,0,0.9)]'>
+            <PhoneFrame className='h-full w-auto shadow-[0_50px_80px_-25px_hsl(var(--ink)/0.9)]'>
               <ProjectScreen
                 project={project}
                 variant='phone'
@@ -79,7 +76,7 @@ export function ProjectMockup({
                 : 'bottom-[6%] right-[5%] w-[18%]',
             )}
           >
-            <PhoneFrame className='shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)]'>
+            <PhoneFrame className='shadow-[0_30px_60px_-20px_hsl(var(--ink)/0.85)]'>
               <ProjectScreen project={project} variant='phone' />
             </PhoneFrame>
           </div>

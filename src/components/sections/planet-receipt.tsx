@@ -162,7 +162,7 @@ export function PlanetReceipt({
         aria-hidden='true'
         className='bl-stamp-in absolute -right-3 -top-5 rotate-[12deg] sm:-right-6'
       >
-        <span className='inline-block -skew-x-6 bg-ink bg-[repeating-linear-gradient(45deg,transparent_0_6px,hsl(0_0%_100%/0.07)_6px_8px)] px-3 py-1.5 shadow-[3px_3px_0_0_hsl(var(--brand))]'>
+        <span className='inline-block -skew-x-6 bg-ink bg-[repeating-linear-gradient(45deg,transparent_0_6px,hsl(var(--white)/0.07)_6px_8px)] px-3 py-1.5 shadow-[3px_3px_0_0_hsl(var(--brand))]'>
           <span className='inline-block skew-x-6 font-display text-lg font-bold leading-none text-white sm:text-xl'>
             {copy.stamp[0]}{' '}
             <span className='bl-accent text-brand-2'>{copy.stamp[1]}</span>

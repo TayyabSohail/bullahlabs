@@ -168,7 +168,7 @@ export function Technologies({
   const t = dict.technologies;
 
   return (
-    <section className='bl-rule bg-surface'>
+    <section className='bl-rule bg-background'>
       <div className='bl-container pt-8 sm:pt-12'>
         <Reveal>
           {carouselOnly ? (

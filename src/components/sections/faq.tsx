@@ -50,6 +50,7 @@ export function FaqSection({
           title={title}
           accentWords={accentWords}
           description={description}
+          descriptionPosition='below'
           className='md:grid-cols-1 lg:sticky lg:top-32 lg:self-start'
         />
         <Reveal className='bl-card self-start px-4 sm:px-6'>

@@ -44,7 +44,6 @@ export default async function WorkPage() {
           kicker={t.grid.kicker}
           title={t.grid.title}
           accentWords={[...t.grid.accent]}
-          align='center'
           className='mb-6 sm:mb-10'
         />
         <ProjectGrid

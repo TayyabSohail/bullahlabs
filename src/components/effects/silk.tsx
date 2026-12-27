@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
+import { colors, tripletToRgb01 } from '@/styles/colors';
+
 import { cn } from '@/lib/utils';
 
 interface SilkProps {
@@ -24,6 +26,7 @@ precision highp float;
 uniform vec2 u_res;
 uniform float u_time;
 uniform float u_bright;
+uniform vec3 u_tint;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 
@@ -49,13 +52,13 @@ void main() {
   float v = 0.86 + 0.05 * broad + 0.07 * ridge2 + 0.10 * ridge + grain;
   v = clamp(v * u_bright, 0.0, 1.0);
 
-  vec3 col = vec3(v * 0.985, v * 0.985, v * 0.975);
+  vec3 col = v * u_tint;
   gl_FragColor = vec4(col, 1.0);
 }
 `;
 
 /**
- * Silk texture rendered in WebGL, in light greys. Used behind the hero and
+ * Silk texture rendered in WebGL, in light blush tones. Used behind the hero and
  * the footer wordmark. Falls back to a flat gradient if WebGL is missing.
  */
 export function Silk({ className, brightness = 1.02, speed = 1 }: SilkProps) {
@@ -93,6 +96,18 @@ export function Silk({ className, brightness = 1.02, speed = 1 }: SilkProps) {
     const uRes = gl.getUniformLocation(program, 'u_res');
     const uTime = gl.getUniformLocation(program, 'u_time');
     const uBright = gl.getUniformLocation(program, 'u_bright');
+    const uTint = gl.getUniformLocation(program, 'u_tint');
+    // The silk takes the page colour, read live so it follows the theme
+    // (the Conscious AI page swaps the tokens). Normalised so the brightest
+    // channel is 1 and the ridges keep their full range.
+    const styles = getComputedStyle(document.documentElement);
+    const tint = () => {
+      const rgb = tripletToRgb01(
+        styles.getPropertyValue('--background').trim() || colors.background,
+      );
+      const max = Math.max(...rgb) || 1;
+      return rgb.map((v) => v / max) as [number, number, number];
+    };
 
     const reduce = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
@@ -113,6 +128,7 @@ export function Silk({ className, brightness = 1.02, speed = 1 }: SilkProps) {
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, ((now - start) / 1000) * speed);
       gl.uniform1f(uBright, brightness);
+      gl.uniform3f(uTint, ...tint());
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       if (!reduce && visible) frame = requestAnimationFrame(render);
     };
@@ -148,7 +164,7 @@ export function Silk({ className, brightness = 1.02, speed = 1 }: SilkProps) {
       ref={ref}
       aria-hidden='true'
       className={cn(
-        'pointer-events-none absolute inset-0 h-full w-full bg-gradient-to-b from-[#e9e9e5] to-[#dcdcd7]',
+        'pointer-events-none absolute inset-0 h-full w-full bg-gradient-to-b from-band-peach to-band-hero',
         className,
       )}
     />

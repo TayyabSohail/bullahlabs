@@ -15,6 +15,7 @@ import {
   markCoursePopupSeen,
 } from '@/lib/course-popup-storage';
 import { hasJoinedCourseWaitlist } from '@/lib/course-waitlist-cookie';
+
 import { paths } from '@/constants/paths';
 import { getLeadInstructor } from '@/data/instructors';
 import type { Dictionary } from '@/i18n/dictionaries/en';
@@ -155,7 +156,7 @@ export function FreeCoursePopup({ dict }: { dict: Dictionary }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.96 }}
           transition={{ duration: 0.32, ease }}
-          className='absolute bottom-0 right-0 z-10 flex max-h-[calc(100dvh-5rem)] w-[calc(100vw-1.5rem)] max-w-[26rem] flex-col overflow-y-auto border border-ink bg-surface shadow-[4px_4px_0_0_hsl(var(--ink))] focus:outline-none'
+          className='absolute bottom-0 right-0 z-10 flex max-h-[calc(100dvh-5rem)] w-[calc(100vw-2.75rem)] max-w-[26rem] flex-col overflow-y-auto border border-ink bg-surface shadow-[4px_4px_0_0_hsl(var(--ink))] focus:outline-none'
         >
           {/* The instructor: a full-bleed portrait with the name set into it. */}
           <aside className='relative isolate h-56 shrink-0 overflow-hidden bg-ink text-white sm:h-64'>
@@ -204,7 +205,7 @@ export function FreeCoursePopup({ dict }: { dict: Dictionary }) {
 
           {/* The course, the facts and the sign-up. */}
           <div className='flex flex-col p-4 sm:p-5'>
-            <p className='bl-kicker text-[10px] sm:text-[10px]'>{t.kicker}</p>
+            <p className='bl-kicker'>{t.kicker}</p>
             <h2
               id={titleId}
               className='bl-display mt-2.5 text-[1.6rem] leading-[1.05] text-ink'

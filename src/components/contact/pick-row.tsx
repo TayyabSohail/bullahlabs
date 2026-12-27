@@ -55,7 +55,7 @@ export const PickRow = React.forwardRef<HTMLDivElement, PickRowProps>(
         <div className='flex items-baseline gap-3'>
           <span
             aria-hidden
-            className='font-mono text-[11px] font-semibold tracking-[0.12em] text-brand'
+            className='font-mono text-[11px] font-semibold tracking-[0.12em] text-brand-2'
           >
             {String(index).padStart(2, '0')}
           </span>

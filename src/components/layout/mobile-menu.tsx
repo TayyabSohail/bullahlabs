@@ -31,7 +31,7 @@ interface MobileMenuProps {
 export function MobileMenu({
   dict,
   onOpenChange,
-  className = 'lg:hidden',
+  className = 'xl:hidden',
 }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -83,7 +83,7 @@ export function MobileMenu({
             className='fixed inset-0 z-[65] flex h-[100dvh] flex-col bg-[hsl(var(--band-peach))]'
             data-lenis-prevent
           >
-            <div className='h-[4.25rem] shrink-0 border-b border-line/10' />
+            <div className='h-20 shrink-0 border-b border-line/10 sm:h-[5.5rem]' />
 
             <nav
               aria-label='Mobile'

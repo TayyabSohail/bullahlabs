@@ -1,12 +1,12 @@
-import { OG_SIZE, renderOgCard } from '@/lib/og/card';
+import { OG_SIZE, renderConsciousOgCard } from '@/lib/og/card';
 
 export const alt = 'Conscious AI - Use AI on your terms.';
 export const size = OG_SIZE;
 export const contentType = 'image/png';
 
-/** Share card for the Conscious AI program. */
+/** Share card for the Conscious AI program, in the Conscious AI theme. */
 export default function ConsciousAiOpenGraphImage() {
-  return renderOgCard({
+  return renderConsciousOgCard({
     kicker: 'Conscious AI',
     title: 'Use AI on your terms.',
     accent: [2, 3, 4],

@@ -132,8 +132,6 @@ export interface Project {
   screens: ProjectScreens;
   /** Further screens shown on the case-study page, in this order. */
   gallery: ProjectGalleryScreen[];
-  /** Dominant colour used for glows and the plate tint behind the devices. */
-  accent: string;
   /** Flat list, used for chips and quick scanning. */
   tech: string[];
   /** Grouped stack, rendered on the case study. */
@@ -182,8 +180,7 @@ export const projects: Project[] = [
       lens: 'checked',
       title:
         'Exact rules move the money, and a person approves every movement.',
-      body:
-        'Nothing here is estimated. Ownership percentages are derived from actual amounts on every read, every split rounds down to the whole shilling, and the wallet invariant is enforced rather than assumed. Each deposit, investment, rent credit and withdrawal passes an admin before it settles, and platform rules are settings, so changing them needs no release.',
+      body: 'Nothing here is estimated. Ownership percentages are derived from actual amounts on every read, every split rounds down to the whole shilling, and the wallet invariant is enforced rather than assumed. Each deposit, investment, rent credit and withdrawal passes an admin before it settles, and platform rules are settings, so changing them needs no release.',
       techniques: [
         'Deterministic ledger rules, no estimates',
         'Human approval on every money movement',
@@ -229,7 +226,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/brickfold-admin-mobile.webp',
       },
     ],
-    accent: '#22c55e',
     tech: [
       'Next.js',
       'TypeScript',
@@ -327,8 +323,7 @@ export const projects: Project[] = [
     efficiency: {
       lens: 'no-repeat',
       title: 'Batching and caching cut keyword tracking spend in half.',
-      body:
-        'Requests are batched and cached by keyword and locale, so the same data is never bought twice. Bulk generation runs as resumable jobs that retry a single failed item instead of the whole batch, and generation is routed through OpenRouter, so a model can be swapped without touching product code.',
+      body: 'Requests are batched and cached by keyword and locale, so the same data is never bought twice. Bulk generation runs as resumable jobs that retry a single failed item instead of the whole batch, and generation is routed through OpenRouter, so a model can be swapped without touching product code.',
       techniques: [
         'Cache keyed by keyword and locale',
         'Retry one item, not the batch',
@@ -373,7 +368,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/rankloom-tracking-mobile.webp',
       },
     ],
-    accent: '#8b5cf6',
     tech: [
       'Next.js',
       'TypeScript',
@@ -467,8 +461,7 @@ export const projects: Project[] = [
     efficiency: {
       lens: 'lean-context',
       title: 'Every screen receives only the bids it is watching.',
-      body:
-        'Real-time subscriptions are scoped per listing, so a client never processes updates for listings it is not looking at. Bid order is decided once, in a serialised server-side transaction, and clients reconcile to the committed result. The platform holds 1,000+ concurrent bidders with updates in 200 ms.',
+      body: 'Real-time subscriptions are scoped per listing, so a client never processes updates for listings it is not looking at. Bid order is decided once, in a serialised server-side transaction, and clients reconcile to the committed result. The platform holds 1,000+ concurrent bidders with updates in 200 ms.',
       techniques: [
         'Subscriptions scoped per listing',
         'One authoritative decision on the server',
@@ -514,7 +507,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/bidnest-messages-mobile.webp',
       },
     ],
-    accent: '#38bdf8',
     tech: [
       'Next.js',
       'TypeScript',
@@ -602,8 +594,7 @@ export const projects: Project[] = [
       lens: 'no-repeat',
       title:
         'Payouts and tracking run themselves, so support stops repeating them.',
-      body:
-        'The two paths that created the most manual work, seller payouts and delivery tracking, are automated end to end with Stripe Connect and DHL webhooks, with status shown directly in the order view. Support requests fell by 70%. Tenant isolation is written once, at the database, instead of in every screen.',
+      body: 'The two paths that created the most manual work, seller payouts and delivery tracking, are automated end to end with Stripe Connect and DHL webhooks, with status shown directly in the order view. Support requests fell by 70%. Tenant isolation is written once, at the database, instead of in every screen.',
       techniques: [
         'Payouts and tracking automated end to end',
         'Status shown where people already look',
@@ -648,7 +639,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/curio-market-seller-mobile.webp',
       },
     ],
-    accent: '#a3a3a3',
     tech: [
       'Next.js',
       'TypeScript',
@@ -732,8 +722,7 @@ export const projects: Project[] = [
       lens: 'right-tool',
       title:
         'Payroll is arithmetic, so it runs on rules, with no model in the loop.',
-      body:
-        'Leave and medical balances, payroll calculation and locking are Postgres functions. The calculation is idempotent, so it can be re-run safely at any point before a period locks, and every approved item feeds exactly one payroll. The result is zero manual payroll calculations.',
+      body: 'Leave and medical balances, payroll calculation and locking are Postgres functions. The calculation is idempotent, so it can be re-run safely at any point before a period locks, and every approved item feeds exactly one payroll. The result is zero manual payroll calculations.',
       techniques: [
         'Deterministic logic in the database',
         'Idempotent recalculation',
@@ -779,7 +768,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/bitsmiths-hrm-payslip-mobile.webp',
       },
     ],
-    accent: '#10b981',
     tech: [
       'Next.js',
       'TypeScript',
@@ -871,8 +859,7 @@ export const projects: Project[] = [
     efficiency: {
       lens: 'no-repeat',
       title: 'Publishing is a CMS action, not a deploy.',
-      body:
-        'Every content surface is modelled once in Directus and rendered through shared templates, so a new case study or post needs no engineering time. Media is converted to WebP per request, which removes the manual export step.',
+      body: 'Every content surface is modelled once in Directus and rendered through shared templates, so a new case study or post needs no engineering time. Media is converted to WebP per request, which removes the manual export step.',
       techniques: [
         'Shared templates for four content types',
         'No deploy needed to publish',
@@ -915,7 +902,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/bitsmiths-studio-pricing-mobile.webp',
       },
     ],
-    accent: '#22c55e',
     tech: ['Next.js', 'TypeScript', 'React', 'TailwindCSS', 'Directus'],
     techStack: [
       { category: 'Frontend', tools: ['Next.js', 'React', 'TypeScript'] },
@@ -984,8 +970,7 @@ export const projects: Project[] = [
     efficiency: {
       lens: 'right-tool',
       title: 'Three specialised agents, each scoped to one job.',
-      body:
-        'Instead of one general assistant handed everything, CRM, compliance and knowledge work are split across three agents, with LangGraph coordinating the hand-offs. Agency differences sit behind CRM integrations, so more than 30 agencies share one workflow instead of thirty variants.',
+      body: 'Instead of one general assistant handed everything, CRM, compliance and knowledge work are split across three agents, with LangGraph coordinating the hand-offs. Agency differences sit behind CRM integrations, so more than 30 agencies share one workflow instead of thirty variants.',
       techniques: [
         'One agent per responsibility',
         'Explicit hand-offs between agents',
@@ -1035,7 +1020,6 @@ export const projects: Project[] = [
           '/work/screens/real-estate-management-system-agents-mobile.webp',
       },
     ],
-    accent: '#3b82f6',
     tech: [
       'React',
       'Python',
@@ -1113,8 +1097,7 @@ export const projects: Project[] = [
     efficiency: {
       lens: 'checked',
       title: 'Every finding points at the clause it came from.',
-      body:
-        'Each check is grounded in the standards dataset and returned as a clause-level tracked change with an explanation attached, so a reviewer can verify a finding where it stands. One repeatable workflow evaluates every report against the same standards and output structure.',
+      body: 'Each check is grounded in the standards dataset and returned as a clause-level tracked change with an explanation attached, so a reviewer can verify a finding where it stands. One repeatable workflow evaluates every report against the same standards and output structure.',
       techniques: [
         'Grounded in a standards dataset',
         'Clause-level, traceable findings',
@@ -1159,7 +1142,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/qa-compliance-agent-standards-mobile.webp',
       },
     ],
-    accent: '#f59e0b',
     tech: ['Python', 'FastAPI', 'AWS', 'Claude (Anthropic)'],
     techStack: [
       { category: 'Backend', tools: ['Python', 'FastAPI'] },
@@ -1229,8 +1211,7 @@ export const projects: Project[] = [
     efficiency: {
       lens: 'no-repeat',
       title: 'Voice and transcription share one real-time session.',
-      body:
-        'The interview and its transcript run within the same OpenAI Realtime session, not as two separate passes over the audio. Meeting links, invitations and the transcript email follow automatically, leaving zero manual steps after a session ends.',
+      body: 'The interview and its transcript run within the same OpenAI Realtime session, not as two separate passes over the audio. Meeting links, invitations and the transcript email follow automatically, leaving zero manual steps after a session ends.',
       techniques: [
         'One session for voice and transcript',
         'No second pass over the audio',
@@ -1276,7 +1257,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/ai-interview-assistant-roles-mobile.webp',
       },
     ],
-    accent: '#ec4899',
     tech: ['Next.js', 'OpenAI Realtime API'],
     techStack: [
       { category: 'Frontend & Backend', tools: ['Next.js'] },
@@ -1346,8 +1326,7 @@ export const projects: Project[] = [
       lens: 'lean-context',
       title:
         'Each answer is retrieved from one shop’s content, and nothing else.',
-      body:
-        'Embeddings are partitioned per tenant in Pinecone, so retrieval can only reach the requesting shop’s namespace. The model works from one knowledge base, which keeps answers grounded in that shop’s content. Provisioning is automated, so resellers set up shops in bulk instead of one at a time.',
+      body: 'Embeddings are partitioned per tenant in Pinecone, so retrieval can only reach the requesting shop’s namespace. The model works from one knowledge base, which keeps answers grounded in that shop’s content. Provisioning is automated, so resellers set up shops in bulk instead of one at a time.',
       techniques: [
         'Retrieval scoped to one namespace',
         'Answers grounded in the shop’s own content',
@@ -1393,7 +1372,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/snobbots-widget-mobile.webp',
       },
     ],
-    accent: '#06b6d4',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Pinecone', 'RAG', 'LLM'],
     techStack: [
       { category: 'Frontend', tools: ['React'] },
@@ -1464,8 +1442,7 @@ export const projects: Project[] = [
       lens: 'right-tool',
       title:
         'Rules adapt the plan each day. The model does what needs judgement.',
-      body:
-        'Daily logs feed progression and regression rules, so the plan adapts automatically instead of waiting for a manual review. AI is used where it earns its place: intake, plan generation informed by uploaded injury articles, and feedback on exercise videos.',
+      body: 'Daily logs feed progression and regression rules, so the plan adapts automatically instead of waiting for a manual review. AI is used where it earns its place: intake, plan generation informed by uploaded injury articles, and feedback on exercise videos.',
       techniques: [
         'Progression and regression by rule',
         'Plans informed by uploaded source articles',
@@ -1510,7 +1487,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/ai-physiotherapy-clinician-mobile.webp',
       },
     ],
-    accent: '#14b8a6',
     tech: ['React', 'Python', 'FastAPI', 'LangChain', 'OpenAI'],
     techStack: [
       { category: 'Frontend', tools: ['React'] },
@@ -1580,8 +1556,7 @@ export const projects: Project[] = [
     efficiency: {
       lens: 'lean-context',
       title: 'Each route ships only the code and images it needs.',
-      body:
-        'Routes are pre-rendered where content allows, JavaScript is split per route and only the above-the-fold image is prioritised. Pages load 40% faster with no layout shift from imagery, because the rendering work is done once at build time rather than on every visit.',
+      body: 'Routes are pre-rendered where content allows, JavaScript is split per route and only the above-the-fold image is prioritised. Pages load 40% faster with no layout shift from imagery, because the rendering work is done once at build time rather than on every visit.',
       techniques: [
         'Pre-rendered once, served many times',
         'Code split per route',
@@ -1623,7 +1598,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/new-web-order-about-mobile.webp',
       },
     ],
-    accent: '#f97316',
     tech: ['Next.js', 'TypeScript', 'TailwindCSS'],
     techStack: [
       { category: 'Frontend', tools: ['Next.js', 'TypeScript'] },
@@ -1685,8 +1659,7 @@ export const projects: Project[] = [
       lens: 'right-tool',
       title:
         'A scoring pipeline reads the news. Analysts see only credible matches.',
-      body:
-        'Matching is a scoring pipeline over name variants, transliterations, role and city. Only matches above a confidence threshold reach the review queue, each showing exactly which fields agreed, so analysts spend their time on decisions. Morning triage fell from four hours to 30 minutes.',
+      body: 'Matching is a scoring pipeline over name variants, transliterations, role and city. Only matches above a confidence threshold reach the review queue, each showing exactly which fields agreed, so analysts spend their time on decisions. Morning triage fell from four hours to 30 minutes.',
       techniques: [
         'Scheduled crawl before the team arrives',
         'Confidence threshold before human review',
@@ -1730,7 +1703,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/bank-islami-pep-sources-mobile.webp',
       },
     ],
-    accent: '#059669',
     tech: [
       'React',
       'React Native',
@@ -1832,8 +1804,7 @@ export const projects: Project[] = [
     efficiency: {
       lens: 'no-repeat',
       title: 'Three platforms from one build, with nothing rebuilt for native.',
-      body:
-        'The existing web application is wrapped with Capacitor instead of being rewritten twice. Bidding, messaging and checkout are the same code on web, iOS and Android, so a fix ships to three platforms at once.',
+      body: 'The existing web application is wrapped with Capacitor instead of being rewritten twice. Bidding, messaging and checkout are the same code on web, iOS and Android, so a fix ships to three platforms at once.',
       techniques: [
         'One codebase for web, iOS and Android',
         'Zero features rebuilt for native',
@@ -1874,7 +1845,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/bidnest-mobile-browse-mobile.webp',
       },
     ],
-    accent: '#38bdf8',
     tech: [
       'Capacitor',
       'Next.js',
@@ -1961,8 +1931,7 @@ export const projects: Project[] = [
     efficiency: {
       lens: 'no-repeat',
       title: 'One typed data file generates the whole site.',
-      body:
-        'The grid, every case-study page, the sitemap and the social previews are rendered from one array. There is no CMS or database to maintain, and the compiler refuses a build when a section is missing.',
+      body: 'The grid, every case-study page, the sitemap and the social previews are rendered from one array. There is no CMS or database to maintain, and the compiler refuses a build when a section is missing.',
       techniques: [
         'One source of truth',
         'No CMS or database to run',
@@ -1999,7 +1968,6 @@ export const projects: Project[] = [
         mobile: '/work/screens/tayyab-sohail-portfolio-contact-mobile.webp',
       },
     ],
-    accent: '#10b981',
     tech: [
       'Next.js',
       'TypeScript',

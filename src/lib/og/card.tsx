@@ -2,6 +2,8 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import { hex, type ThemeName } from '@/styles/colors';
+
 import { siteConfig } from '@/config/site';
 
 /**
@@ -17,13 +19,14 @@ import { siteConfig } from '@/config/site';
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 
-/* Hex twins of the globals.css tokens. Satori cannot read CSS variables. */
-const INK = '#1a1714';
-const IVORY = '#fcfbf8';
-const PEACH = '#f8eee7';
-const GREEN = '#10b77f';
-const GREEN_TEXT = '#04865d';
-const MUTED = '#5e5750';
+/* Satori cannot read CSS variables, so it takes hex values of the same
+   tokens from src/styles/colors.ts. */
+const INK = hex('ink');
+const IVORY = hex('background');
+const ROSE = hex('brand');
+const ROSE_TEXT = hex('brand-text');
+const MUTED = hex('muted-foreground');
+const WHITE = hex('white');
 
 const FONT_DIR = 'src/lib/og/fonts';
 
@@ -99,16 +102,13 @@ function toArrayBuffer(bytes: Buffer): ArrayBuffer {
 
 let markPromise: Promise<string> | null = null;
 
-/** The brand mark, inked, as an SVG data URI Satori can place with img. */
+/** The Primary Logo as an SVG data URI Satori can place with img. */
 function loadMark() {
   markPromise ??= readFile(
-    join(process.cwd(), 'public/brand/logo-mark.svg'),
+    join(process.cwd(), 'public/brand/logo.svg'),
     'utf8',
   ).then(
-    (svg) =>
-      `data:image/svg+xml;base64,${Buffer.from(
-        svg.replace(/currentColor/g, INK),
-      ).toString('base64')}`,
+    (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`,
   );
   return markPromise;
 }
@@ -142,7 +142,7 @@ export interface OgCover {
 export interface OgCardProps {
   /** Sentence case; rendered as "[ kicker ]" in mono. */
   kicker: string;
-  /** Headline. Words at `accent` indexes go green italic. */
+  /** Headline. Words at `accent` indexes go rose italic. */
   title: string;
   accent?: number[];
   /** One or two quiet lines under the headline. */
@@ -170,10 +170,14 @@ function Headline({
   title,
   accent = [],
   size,
+  color = INK,
+  accentColor = ROSE_TEXT,
 }: {
   title: string;
   accent?: number[];
   size: number;
+  color?: string;
+  accentColor?: string;
 }) {
   const words = title.split(/\s+/);
   return (
@@ -191,7 +195,7 @@ function Headline({
         fontSize: size,
         lineHeight: 1.02,
         letterSpacing: -size * 0.03,
-        color: INK,
+        color,
       }}
     >
       {words.map((word, i) => (
@@ -199,7 +203,7 @@ function Headline({
           key={`${word}-${i}`}
           style={
             accent.includes(i)
-              ? { color: GREEN_TEXT, fontStyle: 'italic' }
+              ? { color: accentColor, fontStyle: 'italic' }
               : undefined
           }
         >
@@ -211,7 +215,13 @@ function Headline({
 }
 
 /** The planet's tab from the hero, boiled down to its three rows. */
-function Receipt() {
+function Receipt({ theme = 'bullah' }: { theme?: ThemeName } = {}) {
+  const ink = hex('ink', theme);
+  const paper = hex('background', theme);
+  const head = hex('band-peach', theme);
+  const fill = hex('brand', theme);
+  const accentText = hex('brand-text', theme);
+  const muted = hex('muted-foreground', theme);
   const rows: [string, string, string][] = [
     ['Tokens', '288,000,000', '9,600,000'],
     ['Money', '$ 4,320', '$ 96'],
@@ -224,10 +234,10 @@ function Receipt() {
         display: 'flex',
         flexDirection: 'column',
         width: 348,
-        border: `2px solid ${INK}`,
-        backgroundColor: IVORY,
-        boxShadow: `8px 8px 0 ${INK}`,
-        color: INK,
+        border: `2px solid ${ink}`,
+        backgroundColor: paper,
+        boxShadow: `8px 8px 0 ${ink}`,
+        color: ink,
       }}
     >
       <div
@@ -236,13 +246,13 @@ function Receipt() {
           display: 'flex',
           justifyContent: 'space-between',
           padding: '14px 18px',
-          borderBottom: `2px solid ${INK}`,
-          backgroundColor: PEACH,
+          borderBottom: `2px solid ${ink}`,
+          backgroundColor: head,
           fontSize: 15,
         }}
       >
         <span>Receipt · the planet&apos;s tab</span>
-        <span style={{ color: MUTED }}>1 yr</span>
+        <span style={{ color: muted }}>1 yr</span>
       </div>
       <div
         style={{
@@ -251,12 +261,12 @@ function Receipt() {
           justifyContent: 'space-between',
           padding: '12px 18px 0',
           fontSize: 13,
-          color: MUTED,
+          color: muted,
         }}
       >
         <span style={{ width: 80 }}></span>
         <span style={{ width: 118 }}>Usual</span>
-        <span style={{ width: 102, color: GREEN_TEXT }}>Conscious</span>
+        <span style={{ width: 102, color: accentText }}>Conscious</span>
       </div>
       {rows.map(([label, usual, lean]) => (
         <div
@@ -267,11 +277,11 @@ function Receipt() {
             justifyContent: 'space-between',
             padding: '10px 18px',
             fontSize: 16,
-            borderBottom: `1px dashed ${INK}`,
+            borderBottom: `1px dashed ${ink}`,
           }}
         >
           <span style={{ width: 80 }}>{label}</span>
-          <span style={{ width: 118, color: MUTED }}>{usual}</span>
+          <span style={{ width: 118, color: muted }}>{usual}</span>
           <span style={{ width: 102, fontWeight: 600 }}>{lean}</span>
         </div>
       ))}
@@ -290,8 +300,8 @@ function Receipt() {
           style={{
             display: 'flex',
             padding: '4px 12px',
-            backgroundColor: GREEN,
-            color: '#ffffff',
+            backgroundColor: fill,
+            color: ink,
             fontWeight: 600,
             fontSize: 20,
           }}
@@ -323,7 +333,7 @@ function Cover({ image, width, height, caption }: OgCover) {
           width: frameW,
           height: frameH,
           border: `2px solid ${INK}`,
-          backgroundColor: '#ffffff',
+          backgroundColor: WHITE,
           boxShadow: `8px 8px 0 ${INK}`,
           overflow: 'hidden',
         }}
@@ -363,8 +373,7 @@ export async function renderOgCard({
   const [fonts, mark] = await Promise.all([loadFonts(), loadMark()]);
   const hasAside = Boolean(aside);
   const size = headlineSize(title, hasAside);
-  const stamp =
-    footer ?? siteConfig.locations.map((l) => l.city).join(' · ');
+  const stamp = footer ?? siteConfig.locations.map((l) => l.city).join(' · ');
 
   return new ImageResponse(
     (
@@ -385,7 +394,7 @@ export async function renderOgCard({
             width: '100%',
             height: '100%',
             padding: '36px 56px 32px',
-            borderLeft: `20px solid ${GREEN}`,
+            borderLeft: `20px solid ${ROSE}`,
             backgroundColor: IVORY,
           }}
         >
@@ -399,18 +408,7 @@ export async function renderOgCard({
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain img only */}
-              <img alt='' src={mark} width={42} height={42} />
-              <span
-                style={{
-                  fontFamily: 'Fraunces',
-                  fontWeight: 700,
-                  fontSize: 28,
-                  letterSpacing: -0.5,
-                  color: INK,
-                }}
-              >
-                Bullah Labs
-              </span>
+              <img alt='Bullah Labs' src={mark} width={126} height={54} />
             </div>
             <span
               style={{
@@ -449,7 +447,7 @@ export async function renderOgCard({
                   fontFamily: 'IBM Plex Mono',
                   fontWeight: 600,
                   fontSize: 20,
-                  color: GREEN_TEXT,
+                  color: ROSE_TEXT,
                 }}
               >
                 [ {kicker} ]
@@ -489,8 +487,143 @@ export async function renderOgCard({
             }}
           >
             <span>{stamp}</span>
-            <span style={{ color: GREEN_TEXT }}>bullahlabs.com</span>
+            <span style={{ color: ROSE_TEXT }}>bullahlabs.com</span>
           </div>
+        </div>
+      </div>
+    ),
+    { ...OG_SIZE, fonts },
+  );
+}
+
+/* ------------------------------------------------------------------------- */
+/* Conscious AI share card: Soft Ivory, from the Conscious AI theme in       */
+/* src/styles/colors.ts. The logo is the kit's file, unchanged; its lettering */
+/* is Midnight Navy, so it sits on the light card as designed.                */
+/* ------------------------------------------------------------------------- */
+const CAI_NAVY = hex('ink', 'conscious');
+const CAI_WHITE = hex('background', 'conscious');
+const CAI_AMBER = hex('action', 'conscious');
+const CAI_MAUVE = hex('brand', 'conscious');
+const CAI_MUTED = hex('muted-foreground', 'conscious');
+
+let consciousLogoPromise: Promise<string> | null = null;
+
+function loadConsciousLogo() {
+  consciousLogoPromise ??= readFile(
+    join(process.cwd(), 'public/brand/conscious-ai/logo.svg'),
+    'utf8',
+  ).then(
+    (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`,
+  );
+  return consciousLogoPromise;
+}
+
+export async function renderConsciousOgCard({
+  kicker,
+  title,
+  accent,
+  body,
+  aside,
+}: OgCardProps) {
+  const [fonts, logo] = await Promise.all([loadFonts(), loadConsciousLogo()]);
+  const hasAside = Boolean(aside);
+  const size = headlineSize(title, hasAside);
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          padding: '40px 56px 32px',
+          borderLeft: `20px solid ${CAI_AMBER}`,
+          backgroundColor: CAI_WHITE,
+        }}
+      >
+        {/* Masthead: the logo is 1829 x 437 (4.19:1). */}
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain img only */}
+          <img
+            alt='Conscious AI by Bullah Labs'
+            src={logo}
+            width={293}
+            height={70}
+          />
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 48,
+            flexGrow: 1,
+            paddingTop: 22,
+            paddingBottom: 22,
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 18,
+              width: hasAside ? 650 : 1040,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: 'IBM Plex Mono',
+                fontWeight: 600,
+                fontSize: 20,
+                color: CAI_MAUVE,
+              }}
+            >
+              [ {kicker} ]
+            </span>
+            <Headline
+              title={title}
+              accent={accent}
+              size={size}
+              color={CAI_NAVY}
+              accentColor={CAI_MAUVE}
+            />
+            {body ? (
+              <span
+                style={{
+                  fontFamily: 'IBM Plex Sans',
+                  fontWeight: 400,
+                  fontSize: hasAside ? 20 : 23,
+                  lineHeight: 1.35,
+                  color: CAI_MUTED,
+                  maxWidth: hasAside ? 600 : 860,
+                }}
+              >
+                {body}
+              </span>
+            ) : null}
+          </div>
+          {aside?.kind === 'receipt' ? <Receipt theme='conscious' /> : null}
+          {aside?.kind === 'cover' ? <Cover {...aside} /> : null}
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            paddingTop: 16,
+            borderTop: `2px solid ${CAI_NAVY}`,
+            fontFamily: 'IBM Plex Mono',
+            fontWeight: 500,
+            fontSize: 18,
+            color: CAI_MAUVE,
+          }}
+        >
+          <span>bullahlabs.com/conscious-ai</span>
         </div>
       </div>
     ),

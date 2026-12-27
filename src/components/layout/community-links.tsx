@@ -10,13 +10,13 @@ const links = [
     key: 'reddit',
     href: siteConfig.community.reddit,
     icon: FaRedditAlien,
-    colors: 'border-[#ff4500] bg-[#ff4500] hover:bg-[#e03d00]',
+    colors: 'border-reddit bg-reddit hover:bg-reddit-strong',
   },
   {
     key: 'discord',
     href: siteConfig.community.discord,
     icon: FaDiscord,
-    colors: 'border-[#5865f2] bg-[#5865f2] hover:bg-[#4752c4]',
+    colors: 'border-discord bg-discord hover:bg-discord-strong',
   },
 ] as const;
 

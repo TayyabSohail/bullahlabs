@@ -18,7 +18,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 /**
  * First-load intro: a black curtain. The wordmark rises letter by letter inside
  * four corner brackets that draw in around it, a blocky retro loader fills
- * cell by cell as a counter runs to 100, the mark flashes brand green at 100,
+ * cell by cell as a counter runs to 100, the mark flashes brand rose at 100,
  * then the curtain lifts.
  *
  * It runs whenever the homepage is loaded directly or refreshed. Client-side
@@ -157,7 +157,7 @@ export function Preloader() {
                   className={cn(
                     'inline-block transition-colors duration-200',
                     letter === ' ' && 'w-[0.2em] flex-none sm:w-[0.38em]',
-                    done ? 'text-brand' : 'text-white',
+                    done ? 'text-brand-2' : 'text-white',
                   )}
                 >
                   {letter === ' ' ? null : letter}
@@ -174,7 +174,7 @@ export function Preloader() {
             <span aria-hidden='true' />
             <span className='flex min-w-0 items-center justify-center gap-3 sm:gap-4'>
               <span className='text-white/75'>[</span>
-              <span className='min-w-0 overflow-hidden whitespace-nowrap text-brand'>
+              <span className='min-w-0 overflow-hidden whitespace-nowrap text-brand-2'>
                 {'█'.repeat(filled)}
                 <span className='text-white/30'>
                   {'░'.repeat(BAR_CELLS - filled)}

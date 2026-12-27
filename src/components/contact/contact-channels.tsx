@@ -139,15 +139,11 @@ export function ContactChannels({
           id='contact-calendar'
           className='mt-6 overflow-hidden border border-line bg-ink'
         >
-          {/* One colour for the whole lockup, matching the white-on-ink
-              favicon the Cal.com embed shows just below. */}
-          <div className='flex items-center justify-between gap-4 border-b border-card/15 px-5 py-4 sm:px-6'>
-            <Logo
-              linked={false}
-              markClassName='text-card'
-              wordmarkClassName='text-card'
-            />
-            <span className='font-mono text-[11px] uppercase tracking-[0.18em] text-card/70'>
+          {/* A light strip: the logo's charkha details are knocked out of
+              the artwork and only read on a light surface. */}
+          <div className='flex items-center justify-between gap-4 border-b border-ink bg-background px-5 py-4 sm:px-6'>
+            <Logo linked={false} />
+            <span className='font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground'>
               {t.callTab}
             </span>
           </div>
@@ -192,7 +188,7 @@ function ThankYou({
       <div className='mt-9 flex flex-col items-center gap-3 sm:flex-row'>
         <Link
           href={paths.home}
-          className='bl-btn bl-btn-primary inline-flex h-12 items-center justify-center gap-2.5 px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.2em]'
+          className='bl-btn bl-btn-primary inline-flex h-12 items-center justify-center gap-2.5 px-6'
         >
           {t.sentHome}
           <ArrowUpRight className='h-3.5 w-3.5' />
@@ -200,7 +196,7 @@ function ThankYou({
         <button
           type='button'
           onClick={onAgain}
-          className='bl-btn bl-btn-secondary inline-flex h-12 items-center justify-center gap-2.5 px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.2em]'
+          className='bl-btn bl-btn-secondary inline-flex h-12 items-center justify-center gap-2.5 px-6'
         >
           <PenLine className='h-3.5 w-3.5' />
           {t.sentAgain}

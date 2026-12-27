@@ -40,12 +40,12 @@ export default async function ContactPage() {
           dict={dict}
           calLink={siteConfig.calLink}
           header={
-            <header className='mx-auto max-w-2xl text-center md:mx-0 md:text-left'>
+            <header className='max-w-2xl'>
               <p className='bl-kicker'>{t.kicker}</p>
               <h1 className='bl-display mt-4 text-display-md text-foreground sm:text-display-lg'>
                 {t.title}
               </h1>
-              <p className='mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:mx-0'>
+              <p className='mt-5 max-w-xl text-base leading-relaxed text-muted-foreground'>
                 {t.description}
               </p>
             </header>

@@ -3,6 +3,8 @@
 import createGlobe from 'cobe';
 import { useEffect, useRef } from 'react';
 
+import { rgb01 } from '@/styles/colors';
+
 import { cn } from '@/lib/utils';
 
 interface GlobeProps {
@@ -51,9 +53,9 @@ export function Globe({ className, markers = DEFAULT_MARKERS }: GlobeProps) {
       diffuse: 1.1,
       mapSamples: 18000,
       mapBrightness: 2.4,
-      baseColor: [0.6, 0.6, 0.58],
-      markerColor: [0.06, 0.72, 0.5],
-      glowColor: [0.97, 0.97, 0.96],
+      baseColor: rgb01('input'),
+      markerColor: rgb01('brand'),
+      glowColor: rgb01('background'),
       markers,
       opacity: 0.9,
     });
