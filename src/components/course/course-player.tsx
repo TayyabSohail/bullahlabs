@@ -265,7 +265,7 @@ export function CoursePlayer({
               <button
                 type='button'
                 onClick={() => playerRef.current?.enterFullscreen()}
-                className='bl-btn bl-btn-ink inline-flex h-11 min-w-0 items-center gap-2.5 px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] sm:px-5'
+                className='bl-btn bl-btn-ink inline-flex h-11 min-w-0 items-center gap-2.5 px-4 sm:px-5'
               >
                 <Maximize2 className='h-4 w-4 shrink-0' />
                 <span className='sm:hidden'>{labels.fullscreenShort}</span>

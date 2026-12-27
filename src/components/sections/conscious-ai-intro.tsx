@@ -67,7 +67,7 @@ export function ConsciousAiIntro({ dict, className }: ConsciousAiIntroProps) {
             </p>
             <Link
               href={paths.program}
-              className='bl-btn bl-btn-primary mt-8 inline-flex h-14 items-center justify-center gap-3 px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.22em]'
+              className='bl-btn bl-btn-primary mt-8 inline-flex h-14 items-center justify-center gap-3 px-6'
             >
               {t.cta}
               <ArrowUpRight className='h-4 w-4' />

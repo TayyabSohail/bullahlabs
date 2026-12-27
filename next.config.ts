@@ -3,6 +3,14 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // consciousai.eu is the Conscious AI front door: its root lands on the
+      // Conscious AI page. Takes effect once the domain points at this app.
+      {
+        source: '/',
+        has: [{ type: 'host', value: '(www\\.)?consciousai\\.eu' }],
+        destination: '/conscious-ai',
+        permanent: false,
+      },
       // The old per-service pages collapsed into one services page.
       // Everything except the share card, which lives at /services/opengraph-image.
       {

@@ -40,10 +40,10 @@ export function Header({ dict }: HeaderProps) {
     setScrolled(latest > 12);
   });
 
-  // The Conscious AI page has its own brand: a solid Soft Ivory bar carrying
-  // the Conscious AI logo, whose lettering is Midnight Navy (light surfaces
-  // only), above the page's navy hero. Its sub-pages keep the Bullah Labs bar.
-  const conscious = pathname === paths.program;
+  // Conscious AI (and its teams page) has its own brand: a solid Soft Ivory
+  // bar carrying the Conscious AI logo, whose lettering is Midnight Navy (light
+  // surfaces only), above the navy hero.
+  const conscious = pathname.startsWith(paths.program);
 
   // Home only matches exactly, so it doesn't light up on every route.
   const isActive = (href: string) =>
@@ -64,10 +64,9 @@ export function Header({ dict }: HeaderProps) {
             )
           : mobileMenuOpen
             ? 'z-[70] border-line bg-[hsl(var(--band-peach))]'
-            : // The teams page opens on an ink band, where the ink mark and
-              // links would vanish on a transparent bar. Every other page
-              // opens on the hero sheet, which the bar sits on cleanly.
-              scrolled || pathname.startsWith(paths.teams)
+            : // Every Bullah Labs page opens on the hero sheet, which the bar
+              // sits on cleanly until it is scrolled.
+              scrolled
               ? 'z-50 border-ink/80 bg-[hsl(var(--band-peach))]'
               : 'z-50 border-transparent bg-transparent',
       )}

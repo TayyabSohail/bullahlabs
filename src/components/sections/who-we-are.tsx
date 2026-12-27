@@ -42,7 +42,7 @@ export function WhoWeAre({ dict, className }: WhoWeAreProps) {
           <Reveal delay={0.3} className='mt-8 hidden lg:block'>
             <Link
               href={paths.about}
-              className='bl-btn bl-btn-ink inline-flex h-14 items-center gap-3 px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.22em]'
+              className='bl-btn bl-btn-ink inline-flex h-14 items-center gap-3 px-6'
             >
               {t.cta}
               <ArrowUpRight className='h-4 w-4' />
@@ -68,7 +68,7 @@ export function WhoWeAre({ dict, className }: WhoWeAreProps) {
           ))}
           <Link
             href={paths.about}
-            className='bl-btn bl-btn-ink mx-auto inline-flex h-14 items-center gap-3 px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] lg:hidden'
+            className='bl-btn bl-btn-ink mx-auto inline-flex h-14 items-center gap-3 px-6 lg:hidden'
           >
             {t.cta}
             <ArrowUpRight className='h-4 w-4' />

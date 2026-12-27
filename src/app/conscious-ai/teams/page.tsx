@@ -1,6 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
+
+import { hex } from '@/styles/colors';
 
 import { Reveal } from '@/components/motion/reveal';
 import { TextReveal } from '@/components/motion/text-reveal';
@@ -8,6 +10,10 @@ import { BreadcrumbJsonLd } from '@/components/seo/json-ld';
 
 import { paths } from '@/constants/paths';
 import { getDictionary } from '@/i18n/server';
+
+export const viewport: Viewport = {
+  themeColor: hex('background', 'conscious'),
+};
 
 export const metadata: Metadata = {
   title: 'Conscious AI for Teams',
@@ -29,7 +35,7 @@ function ContactButton({
   return (
     <Link
       href={paths.contact}
-      className={`bl-btn ${tone === 'primary' ? 'bl-btn-primary' : 'bl-btn-secondary'} inline-flex h-12 items-center gap-2 px-5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em]`}
+      className={`bl-btn ${tone === 'primary' ? 'bl-btn-primary' : 'bl-btn-secondary'} inline-flex h-12 items-center gap-2 px-5`}
     >
       {children}
       <ArrowUpRight className='h-3.5 w-3.5' aria-hidden='true' />
@@ -45,6 +51,8 @@ export default async function ConsciousAiTeamsPage() {
 
   return (
     <>
+      {/* Part of Conscious AI, so it wears that brand's colours. */}
+      <div data-brand='conscious' hidden />
       <BreadcrumbJsonLd
         items={[
           { name: dict.nav.home, href: paths.home },
@@ -54,7 +62,7 @@ export default async function ConsciousAiTeamsPage() {
       />
 
       <section data-section='hero' className='bl-band-ink border-b border-ink'>
-        <div className='bl-container min-h-[31rem] pb-16 pt-32 text-center sm:min-h-[34rem] sm:pt-40 md:text-left lg:min-h-[38rem] lg:pb-20 lg:pt-48'>
+        <div className='bl-container min-h-[31rem] pb-16 pt-32 sm:min-h-[34rem] sm:pt-40 lg:min-h-[38rem] lg:pb-20 lg:pt-48'>
           <Reveal>
             <p className='bl-kicker text-white/65'>{t.hero.kicker}</p>
           </Reveal>
@@ -62,15 +70,13 @@ export default async function ConsciousAiTeamsPage() {
             as='h1'
             text={t.hero.title}
             accentWords={[...t.hero.accent]}
-            className='bl-display mx-auto mt-8 max-w-[17ch] justify-center text-display-lg text-white sm:text-display-xl md:mx-0 md:justify-start [&_.bl-accent]:text-brand-2'
+            className='bl-display mt-4 max-w-[17ch] text-display-lg text-white sm:text-display-xl [&_.bl-accent]:text-brand-2'
           />
           <Reveal delay={0.2}>
-            <p className='mx-auto mt-7 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg md:mx-0'>
+            <p className='mt-7 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg'>
               {t.hero.body}
             </p>
-            <div className='mt-9 flex justify-center md:justify-start'>
-              {bookingButton}
-            </div>
+            <div className='mt-9 flex'>{bookingButton}</div>
           </Reveal>
         </div>
       </section>

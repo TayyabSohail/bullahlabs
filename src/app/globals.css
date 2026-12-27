@@ -95,7 +95,7 @@
   /* Small section signpost. Plex Sans keeps these conversational rather than
      making every label feel like a terminal readout. */
   .bl-kicker {
-    @apply inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.015em] text-muted-foreground sm:text-[13px];
+    @apply inline-flex items-center gap-2 text-left font-sans text-[13px] font-medium leading-5 tracking-[0.015em] text-muted-foreground;
   }
   .bl-kicker::before {
     content: '[';
@@ -140,9 +140,9 @@
     }
   }
 
-  /* Full-width double rule between sections, like a printed form. */
+  /* Hairline between sections. */
   .bl-rule {
-    border-top: 3px double hsl(var(--line) / 0.6);
+    border-top: 1px solid hsl(var(--line) / 0.14);
   }
 
   /* Shared panel language: solid, softly-toned surfaces with enough depth to
@@ -1623,6 +1623,13 @@ main > section.bl-band-stone.bl-band-sky {
   }
 }
 
+/* Conscious AI: accent words on navy are Golden Amber, as in the brand kit's
+   website mockup. On the light page they stay Dusty Mauve. */
+html:has([data-brand='conscious']) :is(.bg-ink, .bl-band-ink, .bl-card-ink)
+  .bl-accent {
+  color: hsl(var(--action));
+}
+
 /* The till receipt in the home and Conscious AI heroes: a sawtooth tear along the bottom,
    and a rubber stamp that slams in once the rows have printed. */
 .bl-receipt {
@@ -1639,7 +1646,7 @@ main > section.bl-band-stone.bl-band-sky {
       100% repeat-x,
     linear-gradient(45deg, transparent 7px, hsl(var(--surface)) 0) 7px 0 / 14px
       100% repeat-x;
-  filter: drop-shadow(4px 4px 0 hsl(var(--ink) / 0.9));
+  filter: drop-shadow(0 6px 6px hsl(var(--ink) / 0.14));
 }
 .bl-stamp-in {
   animation: bl-stamp-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) 1.2s both;
@@ -1666,29 +1673,6 @@ main > section.bl-band-stone.bl-band-sky {
 html body[data-scroll-locked] {
   padding-right: 0 !important;
   margin-right: 0 !important;
-}
-
-/* Crosshair ticks where a section rule meets the page edges. */
-.bl-rule {
-  position: relative;
-}
-.bl-rule::before,
-.bl-rule::after {
-  content: '+';
-  position: absolute;
-  top: -0.62em;
-  z-index: 2;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1;
-  color: hsl(var(--ink) / 0.45);
-  pointer-events: none;
-}
-.bl-rule::before {
-  left: 0.75rem;
-}
-.bl-rule::after {
-  right: 0.75rem;
 }
 
 /* Old-school pass: the overlay gains a CRT vignette, the scrollbar goes

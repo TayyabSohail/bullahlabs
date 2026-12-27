@@ -216,7 +216,7 @@ export function CourseSignup({
           type='submit'
           disabled={isExecuting}
           className={cn(
-            'bl-btn inline-flex h-12 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap px-5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] disabled:opacity-60 sm:w-auto',
+            'bl-btn inline-flex h-12 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap px-5 disabled:opacity-60 sm:w-auto',
             dark
               ? 'border border-white/20 bg-surface text-ink hover:bg-brand-soft'
               : 'bl-btn-primary',

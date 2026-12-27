@@ -188,7 +188,7 @@ function ThankYou({
       <div className='mt-9 flex flex-col items-center gap-3 sm:flex-row'>
         <Link
           href={paths.home}
-          className='bl-btn bl-btn-primary inline-flex h-12 items-center justify-center gap-2.5 px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.2em]'
+          className='bl-btn bl-btn-primary inline-flex h-12 items-center justify-center gap-2.5 px-6'
         >
           {t.sentHome}
           <ArrowUpRight className='h-3.5 w-3.5' />
@@ -196,7 +196,7 @@ function ThankYou({
         <button
           type='button'
           onClick={onAgain}
-          className='bl-btn bl-btn-secondary inline-flex h-12 items-center justify-center gap-2.5 px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.2em]'
+          className='bl-btn bl-btn-secondary inline-flex h-12 items-center justify-center gap-2.5 px-6'
         >
           <PenLine className='h-3.5 w-3.5' />
           {t.sentAgain}

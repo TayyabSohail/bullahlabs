@@ -35,11 +35,9 @@ export function ConsciousAiHero({ dict }: SectionProps) {
     // rose accent words (emphasis), amber call to action (action).
     <section className='relative overflow-hidden border-b border-white/10 bg-ink text-white'>
       <div className='bl-container grid gap-8 pb-10 pt-28 sm:pt-32 md:grid-cols-[minmax(0,7fr)_minmax(17rem,5fr)] md:items-center md:gap-10 lg:gap-16 lg:pb-14 lg:pt-36'>
-        <div className='min-w-0 text-center md:text-left'>
+        <div className='min-w-0'>
           <Reveal>
-            <p className='bl-kicker text-white/70 md:justify-start'>
-              {t.kicker}
-            </p>
+            <p className='bl-kicker text-white/70'>{t.kicker}</p>
           </Reveal>
           {/* The page's name is the headline: one line, as large as the
               column allows, with "AI" in the rose italic accent. */}
@@ -47,23 +45,23 @@ export function ConsciousAiHero({ dict }: SectionProps) {
             as='h1'
             text={t.title}
             accentWords={[...t.titleAccent]}
-            className='bl-display mt-4 justify-center text-[clamp(3.5rem,12.5vw,8.5rem)] leading-[0.9] tracking-[-0.035em] text-white md:justify-start md:text-[clamp(4.5rem,6.9vw,7rem)] [&_.bl-accent]:text-brand-2'
+            className='bl-display mt-4 text-[clamp(3.5rem,12.5vw,8.5rem)] leading-[0.9] tracking-[-0.035em] text-white md:text-[clamp(4.5rem,6.9vw,7rem)] [&_.bl-accent]:text-brand-2'
           />
           <TextReveal
             as='p'
             text={t.tagline}
             accentWords={[...t.taglineAccent]}
             delay={0.25}
-            className='bl-display mt-4 justify-center text-[clamp(1.6rem,3.2vw,2.75rem)] leading-[1.05] text-white md:justify-start [&_.bl-accent]:text-brand-2'
+            className='bl-display mt-4 text-[clamp(1.6rem,3.2vw,2.75rem)] leading-[1.05] text-white [&_.bl-accent]:text-brand-2'
           />
           <Reveal delay={0.35}>
-            <p className='mx-auto mt-5 max-w-lg text-lg leading-snug text-white/75 sm:mx-0 sm:text-xl'>
+            <p className='mt-5 max-w-lg text-lg leading-snug text-white/75 sm:text-xl'>
               {t.body}
             </p>
           </Reveal>
           <Reveal
             delay={0.3}
-            className='mt-6 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center md:justify-start'
+            className='mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap'
           >
             <Link
               href={teamHref}
