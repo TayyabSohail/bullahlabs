@@ -3,12 +3,19 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      // consciousai.eu is the Conscious AI front door: its root lands on the
-      // Conscious AI page. Takes effect once the domain points at this app.
+      // consciousai.eu is only a doorway: it never serves the site itself. Its
+      // root opens the Conscious AI page on bullahlabs.com, and any other path
+      // keeps its path there, so Home and every other link behave normally.
       {
         source: '/',
         has: [{ type: 'host', value: '(www\\.)?consciousai\\.eu' }],
-        destination: '/conscious-ai',
+        destination: 'https://bullahlabs.com/conscious-ai',
+        permanent: false,
+      },
+      {
+        source: '/:path+',
+        has: [{ type: 'host', value: '(www\\.)?consciousai\\.eu' }],
+        destination: 'https://bullahlabs.com/:path+',
         permanent: false,
       },
       // The old per-service pages collapsed into one services page.
