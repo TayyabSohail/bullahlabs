@@ -67,7 +67,7 @@
   /* No scrollbar, and no reserved gutter, beside the first-load curtain. Pure
      CSS so it holds from the server paint, before Lenis has added its class,
      and it stays until the curtain has fully slid away and left the DOM. The
-     gutter alone would still paint as a 14px track strip next to the black
+     gutter alone would still paint as a 14px track strip next to the
      curtain, so it goes too. */
   html:has([data-preloader]) {
     overflow: hidden;

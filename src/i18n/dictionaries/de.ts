@@ -6,7 +6,7 @@ import type { Dictionary } from './en';
 export const de: Dictionary = {
   locale: 'de',
   nav: {
-    about: 'Über uns',
+    about: 'Unsere DNA',
     program: 'Conscious AI',
     upskilling: 'Weiterbildung',
     services: 'Leistungen',
@@ -15,6 +15,7 @@ export const de: Dictionary = {
     pricing: 'Preise',
     contact: 'Kontakt',
     home: 'Start',
+    aboutUs: 'Über uns',
     cta: 'Sprechen wir',
     bookCall: 'Gespräch buchen',
     menuOpen: 'Menü öffnen',

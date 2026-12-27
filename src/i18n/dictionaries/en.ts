@@ -28,6 +28,7 @@ export const en = {
     pricing: 'Pricing',
     contact: 'Contact',
     home: 'Home',
+    aboutUs: 'About us',
     cta: "Let's talk",
     bookCall: 'Book a call',
     menuOpen: 'Open menu',

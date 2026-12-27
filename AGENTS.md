@@ -6,3 +6,5 @@
 - Eyebrows are always `.bl-kicker`, left-aligned on phone and desktop, with no size overrides.
 - The Conscious AI pages (`/conscious-ai` and `/conscious-ai/teams`) have their own theme (`consciousColors` in `src/styles/colors.ts`) and logo; changes to the Bullah Labs palette must not touch it.
 - The logo (`/brand/logo.svg`, `/brand/logo-mark.svg`) only works on light surfaces: its light details are knocked out of the artwork. Never place it on a Deep Plum background.
+- The navbar is tinted `bg-brand-soft`, not Off-White.
+- Read `docs/brand-guidelines.md` (the summary of both brand PDFs) before changing colours, logos or type.

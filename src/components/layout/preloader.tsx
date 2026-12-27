@@ -3,23 +3,24 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
+import { Logo } from '@/components/brand/logo';
+
 import { cn } from '@/lib/utils';
 
-const LETTERS = 'BULLAH LABS'.split('');
 const DURATION_MS = 1800;
 const REDUCED_DURATION_MS = 600;
 const HOLD_MS = 300;
 
 /* The blocky progress bar: filled cells, then empty ones. */
-const BAR_CELLS = 24;
+const BAR_CELLS = 16;
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
- * First-load intro: a black curtain. The wordmark rises letter by letter inside
- * four corner brackets that draw in around it, a blocky retro loader fills
- * cell by cell as a counter runs to 100, the mark flashes brand rose at 100,
- * then the curtain lifts.
+ * First-load intro: an Off-White curtain (the logo only works on light
+ * surfaces). The Bullah Labs logo rises inside four corner brackets that draw
+ * in around it, a blocky retro loader fills cell by cell as a counter runs to
+ * 100, the brackets turn plum at 100, then the curtain lifts.
  *
  * It runs whenever the homepage is loaded directly or refreshed. Client-side
  * navigation between routes remains immediate because this component belongs
@@ -111,7 +112,7 @@ export function Preloader() {
             duration: reduceMotion ? 0.3 : 0.7,
             ease: [0.76, 0, 0.24, 1],
           }}
-          className='fixed inset-0 z-[75] flex flex-col items-center justify-center overflow-hidden bg-black text-white'
+          className='fixed inset-0 z-[75] flex flex-col items-center justify-center overflow-hidden bg-background text-ink'
           aria-hidden='true'
           data-preloader
         >
@@ -135,34 +136,30 @@ export function Preloader() {
                     'bottom-0 left-0 origin-bottom-left border-b border-l max-[380px]:left-4',
                   corner === 'br' &&
                     'bottom-0 right-0 origin-bottom-right border-b border-r max-[380px]:right-4',
-                  done && 'border-white',
+                  done && 'border-ink',
                 )}
               />
             ))}
 
-            {/* Wordmark: letters rise out of a clipped line, no hinge. */}
-            <div className='flex overflow-hidden pb-[0.06em] font-display text-[clamp(2.5rem,9vw,7rem)] font-bold leading-none tracking-[0.08em]'>
-              {LETTERS.map((letter, index) => (
-                <motion.span
-                  key={index}
-                  initial={
-                    reduceMotion ? { opacity: 0 } : { y: '90%', opacity: 0 }
-                  }
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{
-                    duration: reduceMotion ? 0 : 0.6,
-                    ease,
-                    delay: reduceMotion ? 0 : 0.1 + index * 0.05,
-                  }}
-                  className={cn(
-                    'inline-block transition-colors duration-200',
-                    letter === ' ' && 'w-[0.2em] flex-none sm:w-[0.38em]',
-                    done ? 'text-brand-2' : 'text-white',
-                  )}
-                >
-                  {letter === ' ' ? null : letter}
-                </motion.span>
-              ))}
+            {/* The lockup, mark and name, rising out of a clipped box. */}
+            <div className='overflow-hidden'>
+              <motion.div
+                initial={
+                  reduceMotion ? { opacity: 0 } : { y: '90%', opacity: 0 }
+                }
+                animate={{ y: 0, opacity: 1 }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.7,
+                  ease,
+                  delay: reduceMotion ? 0 : 0.15,
+                }}
+              >
+                <Logo
+                  linked={false}
+                  priority
+                  className='[&_img]:h-[clamp(6rem,22vw,12rem)]'
+                />
+              </motion.div>
             </div>
           </div>
 
@@ -173,16 +170,16 @@ export function Preloader() {
           <div className='mt-6 grid w-[min(28rem,84vw)] grid-cols-[2.75rem_1fr_2.75rem] items-center gap-3 font-mono text-[11px] tracking-[0.12em] sm:gap-4'>
             <span aria-hidden='true' />
             <span className='flex min-w-0 items-center justify-center gap-3 sm:gap-4'>
-              <span className='text-white/75'>[</span>
-              <span className='min-w-0 overflow-hidden whitespace-nowrap text-brand-2'>
+              <span className='text-ink/70'>[</span>
+              <span className='min-w-0 overflow-hidden whitespace-nowrap text-brand'>
                 {'█'.repeat(filled)}
-                <span className='text-white/30'>
+                <span className='text-ink/20'>
                   {'░'.repeat(BAR_CELLS - filled)}
                 </span>
               </span>
-              <span className='text-white/75'>]</span>
+              <span className='text-ink/70'>]</span>
             </span>
-            <span className='-translate-x-3 text-right tabular-nums text-white/90 sm:translate-x-0'>
+            <span className='-translate-x-3 text-right tabular-nums text-ink sm:translate-x-0'>
               {String(progress).padStart(3, '0')}%
             </span>
           </div>
