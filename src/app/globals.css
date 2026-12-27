@@ -25,6 +25,13 @@
     border-color: hsl(var(--line) / var(--line-alpha));
   }
 
+  /* Form fields would otherwise fall back to the browser's pure white. */
+  input,
+  textarea,
+  select {
+    background-color: hsl(var(--background));
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 7rem;
@@ -698,7 +705,7 @@
     overflow: hidden;
     border: 1px solid hsl(var(--ink) / 0.16);
     background: hsl(var(--ink));
-    color: white;
+    color: hsl(var(--white));
   }
   .bl-mission-grid {
     position: absolute;

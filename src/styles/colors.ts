@@ -26,9 +26,9 @@ export const colors = {
   /* ---- Page and text ------------------------------------------------- */
   background: '60 9% 97.8%', // Off-White
   foreground: '318 30% 12.9%', // Deep Plum
-  card: '0 0% 100%',
+  card: '60 9% 97.8%',
   'card-foreground': '318 30% 12.9%',
-  popover: '0 0% 100%',
+  popover: '60 9% 97.8%',
   'popover-foreground': '318 30% 12.9%',
   primary: '318 30% 12.9%',
   'primary-foreground': '60 9% 97.8%',
@@ -61,7 +61,7 @@ export const colors = {
   /* ---- Deep Plum and surfaces ---------------------------------------- */
   ink: '318 30% 12.9%', // Deep Plum
   'ink-2': '318 22% 19%',
-  surface: '0 0% 100%', // cards: white on the Off-White page
+  surface: '60 9% 97.8%', // cards: Off-White, set apart by border and shadow
   'surface-2': '337 12% 94%',
   line: '318 30% 12.9%',
 
@@ -73,7 +73,8 @@ export const colors = {
   'band-hero': '60 9% 97.8%', // the hero sheet on every page
 
   /* ---- Neutrals ------------------------------------------------------ */
-  white: '0 0% 100%',
+  // Neither brand guide has a pure white: `white` is Off-White too.
+  white: '60 9% 97.8%',
   black: '0 0% 0%',
 
   /* ---- Device mockups (laptop and phone frames) ---------------------- */
@@ -116,9 +117,9 @@ export type ColorToken = keyof typeof colors;
 export const consciousColors: Partial<Record<ColorToken, string>> = {
   background: '60 9% 97.8%', // Soft Ivory
   foreground: '216 51% 10.4%', // Midnight Navy
-  card: '0 0% 100%',
+  card: '60 9% 97.8%',
   'card-foreground': '216 51% 10.4%',
-  popover: '0 0% 100%',
+  popover: '60 9% 97.8%',
   'popover-foreground': '216 51% 10.4%',
   primary: '216 51% 10.4%',
   'primary-foreground': '60 9% 97.8%',
@@ -144,7 +145,7 @@ export const consciousColors: Partial<Record<ColorToken, string>> = {
 
   ink: '216 51% 10.4%', // Midnight Navy
   'ink-2': '216 40% 16%',
-  surface: '0 0% 100%', // cards: white on the ivory page
+  surface: '60 9% 97.8%', // cards: Soft Ivory, set apart by border and shadow
   'surface-2': '336 10% 93%',
   line: '216 51% 10.4%',
 
