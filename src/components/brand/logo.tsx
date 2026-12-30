@@ -10,8 +10,12 @@ import { paths } from '@/constants/paths';
  * Bullah Labs Primary Logo, copied unchanged from the revised brand kit
  * ("Logo files without spacing/Bullah Labs_01.svg"): Deep Plum + Burgundy,
  * the light treatment. The charkha's light details are knocked out of the
- * artwork, so always place the logo on a light surface (Off-White or
- * white), never on Deep Plum: there the details would disappear.
+ * artwork, so this file only works on a light surface (Off-White).
+ *
+ * On Deep Plum use LOGO_DARK, the guide's Alt Primary Logo: the same
+ * artwork with its Deep Plum shapes filled Off-White (Burgundy unchanged),
+ * exactly as the "Logo variation" and "Logo background" pages show it. Pick
+ * the version with the `surface` prop; never put one on the other's surface.
  *
  * /brand/logo-mark.svg (iconmark only) is not a kit file: it is the charkha
  * taken unchanged from logo.svg (shapes and colours as delivered), made with
@@ -22,19 +26,24 @@ import { paths } from '@/constants/paths';
  * extensions cannot rewrite it; the alt text carries it for assistive tech.
  */
 const LOGO = { src: '/brand/logo.svg', width: 1757, height: 753 } as const;
+const LOGO_DARK = { ...LOGO, src: '/brand/logo-dark.svg' } as const;
 
 /**
  * Conscious AI Primary Logo, copied unchanged from the revised Conscious AI
  * kit ("Conscious AI Design Kit/Conscious AI_01.svg"). Its lettering is
- * Midnight Navy, so it is drawn for light surfaces: only place it on Soft
- * Ivory or white, never on navy. The kit has no dark-background or
- * icon-only file.
+ * Midnight Navy, so it is drawn for light surfaces. On navy use
+ * CONSCIOUS_LOGO_DARK, the guide's Alt Primary Logo: the same artwork with
+ * its navy shapes filled Soft Ivory (Mauve and Amber unchanged).
  */
 const CONSCIOUS_LOGO = {
   src: '/brand/conscious-ai/logo.svg',
   width: 1829,
   height: 437,
   alt: 'Conscious AI by Bullah Labs',
+} as const;
+const CONSCIOUS_LOGO_DARK = {
+  ...CONSCIOUS_LOGO,
+  src: '/brand/conscious-ai/logo-dark.svg',
 } as const;
 const MARK = { src: '/brand/logo-mark.svg', width: 962, height: 753 } as const;
 
@@ -68,8 +77,13 @@ interface LogoProps {
   compact?: boolean;
   /** Wraps in a link to the homepage unless false. */
   linked?: boolean;
-  /** Which brand's logo to show. Both need a light surface. */
+  /** Which brand's logo to show. */
   brand?: 'bullah' | 'conscious';
+  /**
+   * The surface the logo sits on: 'light' (Off-White, the default) or
+   * 'dark' (Deep Plum or Midnight Navy), which picks the Alt logo.
+   */
+  surface?: 'light' | 'dark';
 }
 
 export function Logo({
@@ -78,9 +92,19 @@ export function Logo({
   linked = true,
   priority,
   brand = 'bullah',
+  surface = 'light',
 }: LogoProps) {
   const conscious = brand === 'conscious';
-  const art = conscious ? CONSCIOUS_LOGO : compact ? MARK : LOGO;
+  const dark = surface === 'dark';
+  const art = conscious
+    ? dark
+      ? CONSCIOUS_LOGO_DARK
+      : CONSCIOUS_LOGO
+    : compact
+      ? MARK
+      : dark
+        ? LOGO_DARK
+        : LOGO;
   const content = (
     <span className={cn('group/logo inline-flex items-center', className)}>
       <Image

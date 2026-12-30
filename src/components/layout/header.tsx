@@ -34,9 +34,9 @@ export function Header({ dict }: HeaderProps) {
     setScrolled(latest > 12);
   });
 
-  // Conscious AI (and its teams page) has its own brand: a solid pale Mauve
-  // bar carrying the Conscious AI logo, whose lettering is Midnight Navy (light
-  // surfaces only), above the navy hero.
+  // Conscious AI (and its teams page) has its own brand, so the bar carries
+  // the Conscious AI logo and, through the theme tokens, a pale Mauve tint.
+  // The bar itself behaves the same on both brands.
   const conscious = pathname.startsWith(paths.program);
 
   // Home only matches exactly, so it doesn't light up on every route.
@@ -45,7 +45,7 @@ export function Header({ dict }: HeaderProps) {
 
   const linkClass = (active: boolean) =>
     cn(
-      'group relative inline-flex items-center whitespace-nowrap font-mono text-xs tracking-[0.02em] transition-colors duration-200',
+      'group relative inline-flex items-center whitespace-nowrap font-sans text-[13px] tracking-[0.02em] transition-colors duration-200',
       active
         ? 'font-semibold text-foreground'
         : 'font-medium text-muted-foreground hover:text-foreground',
@@ -69,18 +69,14 @@ export function Header({ dict }: HeaderProps) {
         // The header is the stacking context for the menu overlay it renders,
         // so while the menu is open it has to sit above the cookie banner
         // (z-60) or the banner covers the menu's CTAs.
-        conscious
-          ? cn(
-              'border-ink/10 bg-brand-soft',
-              mobileMenuOpen ? 'z-[70]' : 'z-50',
-            )
-          : mobileMenuOpen
-            ? 'z-[70] border-line bg-brand-soft'
-            : // Always tinted, so the bar stands apart from the Off-White
-              // page; the rule under it appears once the page is scrolled.
-              scrolled
-              ? 'z-50 border-ink/80 bg-brand-soft'
-              : 'z-50 border-transparent bg-brand-soft',
+        // One behaviour for Bullah Labs and Conscious AI. Always tinted, so
+        // the bar stands apart from the page and the logo keeps its light
+        // surface; the rule under it appears once the page is scrolled.
+        mobileMenuOpen
+          ? 'z-[70] border-line bg-brand-soft'
+          : scrolled
+            ? 'z-50 border-ink/80 bg-brand-soft'
+            : 'z-50 border-transparent bg-brand-soft',
       )}
     >
       <div className='bl-container grid h-20 grid-cols-[minmax(0,1fr)_auto] items-center sm:h-[5.5rem] xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]'>
@@ -127,7 +123,7 @@ export function Header({ dict }: HeaderProps) {
                               isActive(child.href) ? 'page' : undefined
                             }
                             className={cn(
-                              'block cursor-pointer px-3 py-2.5 font-mono text-xs outline-none transition-colors data-[highlighted]:bg-brand-soft',
+                              'block cursor-pointer px-3 py-2.5 font-sans text-[13px] outline-none transition-colors data-[highlighted]:bg-brand-soft',
                               isActive(child.href)
                                 ? 'font-semibold text-ink'
                                 : 'font-medium text-ink/75',

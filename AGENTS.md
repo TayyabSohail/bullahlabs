@@ -5,6 +5,7 @@
 - Burgundy reads on light surfaces (6.5:1), but plum text on a Burgundy fill does not (2.5:1): put `text-brand-foreground` (Off-White) on Burgundy fills, and use `text-brand-2` (light Burgundy tint) for accents on plum or black backgrounds.
 - Eyebrows are always `.bl-kicker`, left-aligned on phone and desktop, with no size overrides.
 - The Conscious AI pages (`/conscious-ai` and `/conscious-ai/teams`) have their own theme (`consciousColors` in `src/styles/colors.ts`) and logo; changes to the Bullah Labs palette must not touch it.
-- The logo (`/brand/logo.svg`, `/brand/logo-mark.svg`) only works on light surfaces: its light details are knocked out of the artwork. Never place it on a Deep Plum background.
-- The navbar is tinted `bg-brand-soft`, not Off-White.
+- Logos come in two versions: `/brand/logo.svg` (and `/brand/conscious-ai/logo.svg`) for light surfaces, `logo-dark.svg` beside each for Deep Plum or Midnight Navy. Pick with the `surface` prop on `Logo`; never put the light version on a dark surface or the reverse. `/brand/logo-mark.svg` is light-surface only.
+- The navbar is tinted `bg-brand-soft`, not Off-White, and behaves the same on Bullah Labs and Conscious AI pages: no rule at the top, a rule once scrolled.
+- Type follows the brand guides: `font-display` (headlines) and `font-sans` (text) are set once in `src/app/layout.tsx`. No serif and no italic accents; accent words are colour only.
 - Read `docs/brand-guidelines.md` (the summary of both brand PDFs) before changing colours, logos or type.

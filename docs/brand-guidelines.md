@@ -83,10 +83,18 @@ what the site follows. Never bring back green.
 - No pure white and no green anywhere.
 - The navbar is a pale tint of the theme's accent (`brand-soft`): pale
   Burgundy on Bullah Labs pages, pale Mauve on Conscious AI pages.
-- The loading screen is Off-White with the logo and wordmark. A Burgundy
-  version was tried and rejected.
-- Only the light-background logo files are in the repo, so the logo sits on
-  light surfaces only. Ask for the official white versions before putting it
-  on a dark one.
-- The site's text fonts are not the logo fonts above; the wordmark is drawn as
-  paths inside the logo files.
+- The navbar behaves the same on both brands: tinted from the top of the
+  page, with a rule under it once the page is scrolled.
+- The loading screen is Deep Plum with the Alt (dark-surface) logo. A
+  Burgundy version was tried and rejected.
+- Each logo has two files: `logo.svg` for light surfaces and `logo-dark.svg`
+  (the guides' Alt Primary Logo) for Deep Plum or Midnight Navy. The dark
+  files are the kit artwork with the dark shapes filled Off-White, as the
+  guides show; replace them with the designer's own Alt files if they arrive.
+  Choose with the `surface` prop on `Logo`.
+- Type follows the guides: a bold geometric sans for headlines and a light
+  geometric sans for text. N.O. Movement Bold and Nexa Light are not licensed
+  for the repo yet, so Josefin Sans and Urbanist (both open licence) stand in.
+  To switch, add the real woff2 files to `src/app/fonts` and change the two
+  `src` paths in `src/app/layout.tsx`. The wordmark is drawn as paths inside
+  the logo files.
