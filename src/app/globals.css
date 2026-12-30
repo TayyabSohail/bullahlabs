@@ -79,20 +79,18 @@
 /* Typography and surface helpers                                             */
 /* ------------------------------------------------------------------------- */
 @layer components {
-  /* Headlines in a bookish serif at its display optical size. */
+  /* Headlines in the brand's bold geometric sans (N.O. Movement Bold in the
+     guides). */
   .bl-display {
-    @apply font-display font-semibold tracking-[-0.01em];
-    line-height: 1.02;
-    font-variation-settings: 'opsz' 48;
+    @apply font-display font-bold tracking-[-0.01em];
+    line-height: 1.06;
   }
 
-  /* Highlighted word inside a headline: italic in the brand accent, as in
-     the brand mockup (Burgundy on the Bullah Labs site). */
+  /* Highlighted word inside a headline: the brand accent colour, as in
+     the brand guides' two-tone headings (Burgundy on the Bullah Labs site). */
   .bl-accent,
   .bl-gradient-text {
     @apply text-brand-strong;
-    font-style: italic;
-    font-variation-settings: 'opsz' 48;
   }
 
   .bl-gradient-bg {
@@ -807,7 +805,7 @@
   }
   .bl-mission-node strong,
   .bl-mission-core strong {
-    font-family: var(--font-display), Georgia, serif;
+    font-family: var(--font-display), sans-serif;
     font-size: 1.35rem;
     line-height: 1;
   }
@@ -1299,7 +1297,7 @@
 .bl-purpose-tile h3,
 .bl-purpose-chip-stage h3 {
   margin: 0.25rem 0 0;
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-display), sans-serif;
   font-size: clamp(1.35rem, 3.2vw, 1.7rem);
   line-height: 1;
   color: hsl(var(--ink));

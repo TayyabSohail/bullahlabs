@@ -24,35 +24,33 @@ import { getDictionary } from '@/i18n/server';
 
 import AppProviders from './providers';
 
-/* Human, bookish type: Source Sans for running text and Source Serif for
-   headlines. The mono face remains only for data and code-like details.
-   The latin woff2 slices live in ./fonts and are self-hosted, so the build
-   never has to reach Google Fonts (whose CDN occasionally hands Vercel
-   extensionless file URLs that next/font/google cannot parse). */
-const sourceSans = localFont({
+/* Brand type. Both brand guides name N.O. Movement Bold (primary) and Nexa
+   Light (secondary). Neither is licensed for this repo yet, so the closest
+   open-licence faces stand in: Josefin Sans for headlines and Urbanist for
+   running text. To switch to the real fonts, add their woff2 files to
+   ./fonts and point the two `src` entries below at them; nothing else
+   changes. The mono face remains only for data and code-like details.
+   The latin woff2 slices are self-hosted, so the build never has to reach
+   Google Fonts. */
+const brandSans = localFont({
   variable: '--font-sans',
   src: [
     {
-      path: './fonts/SourceSans3-Variable.ttf',
-      weight: '200 900',
+      path: './fonts/Urbanist-Variable-latin.woff2',
+      weight: '100 900',
       style: 'normal',
     },
   ],
   display: 'swap',
 });
 
-const sourceSerif = localFont({
+const brandDisplay = localFont({
   variable: '--font-display',
   src: [
     {
-      path: './fonts/SourceSerif4-Variable.ttf',
-      weight: '200 900',
+      path: './fonts/JosefinSans-Variable-latin.woff2',
+      weight: '100 700',
       style: 'normal',
-    },
-    {
-      path: './fonts/SourceSerif4-Italic-Variable.ttf',
-      weight: '200 900',
-      style: 'italic',
     },
   ],
   display: 'swap',
@@ -120,7 +118,7 @@ export default async function RootLayout({
   return (
     <html lang={dict.locale}>
       <body
-        className={`${sourceSans.variable} ${sourceSerif.variable} ${plexMono.variable} ${nastaliq.variable} ${gurmukhi.variable} font-sans`}
+        className={`${brandSans.variable} ${brandDisplay.variable} ${plexMono.variable} ${nastaliq.variable} ${gurmukhi.variable} font-sans`}
       >
         <AppProviders>
           <SmoothScroll>

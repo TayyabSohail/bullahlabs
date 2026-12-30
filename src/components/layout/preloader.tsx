@@ -17,10 +17,10 @@ const BAR_CELLS = 16;
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
- * First-load intro: an Off-White curtain (the logo only works on light
- * surfaces). The Bullah Labs logo rises inside four corner brackets that draw
- * in around it, a blocky retro loader fills cell by cell as a counter runs to
- * 100, the brackets turn plum at 100, then the curtain lifts.
+ * First-load intro: a Deep Plum curtain carrying the Alt (dark-surface)
+ * Bullah Labs logo. The logo rises inside four corner brackets that draw in
+ * around it, a blocky retro loader fills cell by cell as a counter runs to
+ * 100, the brackets turn Off-White at 100, then the curtain lifts.
  *
  * It runs whenever the homepage is loaded directly or refreshed. Client-side
  * navigation between routes remains immediate because this component belongs
@@ -112,7 +112,7 @@ export function Preloader() {
             duration: reduceMotion ? 0.3 : 0.7,
             ease: [0.76, 0, 0.24, 1],
           }}
-          className='fixed inset-0 z-[75] flex flex-col items-center justify-center overflow-hidden bg-background text-ink'
+          className='fixed inset-0 z-[75] flex flex-col items-center justify-center overflow-hidden bg-ink text-white'
           aria-hidden='true'
           data-preloader
         >
@@ -127,7 +127,7 @@ export function Preloader() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.4, ease, delay: 0.15 + index * 0.08 }}
                 className={cn(
-                  'absolute h-5 w-5 border-brand transition-colors duration-300',
+                  'absolute h-5 w-5 border-brand-2 transition-colors duration-300',
                   corner === 'tl' &&
                     'left-0 top-0 origin-top-left border-l border-t max-[380px]:left-4',
                   corner === 'tr' &&
@@ -136,7 +136,7 @@ export function Preloader() {
                     'bottom-0 left-0 origin-bottom-left border-b border-l max-[380px]:left-4',
                   corner === 'br' &&
                     'bottom-0 right-0 origin-bottom-right border-b border-r max-[380px]:right-4',
-                  done && 'border-ink',
+                  done && 'border-white',
                 )}
               />
             ))}
@@ -156,6 +156,7 @@ export function Preloader() {
               >
                 <Logo
                   linked={false}
+                  surface='dark'
                   priority
                   className='[&_img]:h-[clamp(6rem,22vw,12rem)]'
                 />
@@ -170,16 +171,16 @@ export function Preloader() {
           <div className='mt-6 grid w-[min(28rem,84vw)] grid-cols-[2.75rem_1fr_2.75rem] items-center gap-3 font-mono text-[11px] tracking-[0.12em] sm:gap-4'>
             <span aria-hidden='true' />
             <span className='flex min-w-0 items-center justify-center gap-3 sm:gap-4'>
-              <span className='text-ink/70'>[</span>
-              <span className='min-w-0 overflow-hidden whitespace-nowrap text-brand'>
+              <span className='text-white/70'>[</span>
+              <span className='min-w-0 overflow-hidden whitespace-nowrap text-brand-2'>
                 {'█'.repeat(filled)}
-                <span className='text-ink/20'>
+                <span className='text-white/20'>
                   {'░'.repeat(BAR_CELLS - filled)}
                 </span>
               </span>
-              <span className='text-ink/70'>]</span>
+              <span className='text-white/70'>]</span>
             </span>
-            <span className='-translate-x-3 text-right tabular-nums text-ink sm:translate-x-0'>
+            <span className='-translate-x-3 text-right tabular-nums text-white sm:translate-x-0'>
               {String(progress).padStart(3, '0')}%
             </span>
           </div>
